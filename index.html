@@ -58,6 +58,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .pick button{min-height:54px;border-radius:12px;border:0;background:#ffffff1f;color:#fff;font-size:18px}
 .lnk{background:none;border:0;color:#cfe0f3;text-decoration:underline;margin-top:12px;min-height:44px;font-size:14px}
 .login .btn.acc{margin-top:18px}
+.credit{margin:22px 0 0;font-size:13px;letter-spacing:.12em;color:#ffffffa8}
 </style>
 <style>
 .top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--tbl);color:#fff;position:sticky;top:0;z-index:4}
@@ -200,7 +201,7 @@ details summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;al
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
 </style>
 
-<div id="root"><div class="login"><div class="box"><h1>桌球校隊</h1><p class="sub">載入中…</p></div></div></div>
+<div id="root"><div class="login"><div class="box"><h1>桌球校隊</h1><p class="sub">載入中…</p><p class="credit">顏哥製作，務必珍惜</p></div></div></div>
 <div id="sheet" class="sheet hide" role="dialog" aria-modal="true"><div class="sh-bg" data-act="closeSheet"></div><div class="sh-panel" id="shp"></div></div>
 <div id="toast" class="toast hide" role="status"></div>
 <div id="busy" class="hide" aria-hidden="true"></div>
@@ -308,7 +309,7 @@ function vLogin(){
    :`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="key" data-v="${n}">${n}</button>`).join('')}<button class="sm" data-act="key" data-v="abc">ABC 字母</button><button data-act="key" data-v="0">0</button><button data-act="key" data-v="b" aria-label="刪除一碼">⌫</button></div>`;
   body=`<p class="sub">輸入學號的最後四碼登入</p><div class="code${S.shake?' shake':''}" aria-live="polite">${[0,1,2,3].map(i=>`<i class="num${i<S.pin.length?' on':''}">${esc(S.pin[i]||'')}</i>`).join('')}</div><div class="err" role="alert">${esc(S.err)}</div>${keys}<p class="hint2">學號裡有英文字母的同學，按「ABC 字母」輸入，例如 A015</p>`;
  }
- return `<div class="login"><div class="box">${ART}<h1>桌球校隊</h1>${body}</div></div>`;
+ return `<div class="login"><div class="box">${ART}<h1>桌球校隊</h1>${body}<p class="credit">顏哥製作，務必珍惜</p></div></div>`;
 }
 
 function vApp(m){
