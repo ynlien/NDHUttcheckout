@@ -83,7 +83,7 @@ textarea{resize:vertical}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .empty{padding:26px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px;margin:12px 0}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.tabs>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .tabs button{border:0;background:none;padding:8px 0 8px;font-size:12px;color:var(--mute);display:grid;justify-items:center;gap:2px;min-height:60px}
 .tabs button[aria-current=true]{color:var(--in);font-weight:700}
 .tabs svg{width:24px;height:24px}
@@ -198,6 +198,39 @@ details summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;al
 .fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
 .fmt th,.fmt td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}.fmt th{background:var(--card)}
 .err2{color:var(--off);font-size:14px}
+.chk{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;min-height:44px;padding:0 12px;border-radius:10px;border:1px dashed var(--line);background:transparent;font-size:15px;text-align:left}
+.chk i{width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);flex:none;display:grid;place-items:center}
+.chk.on{border-style:solid;border-color:color-mix(in srgb,var(--ball) 55%,transparent)}.chk.on i{background:var(--ball);border-color:var(--ball)}.chk.on i::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.late{font-style:normal;font-size:12px;margin-left:6px;padding:0 6px;border-radius:6px;background:color-mix(in srgb,var(--ball) 16%,transparent);color:var(--off);white-space:nowrap}
+.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.chip.on{background:var(--tbl);color:#fff;border-color:var(--tbl)}
+.acts-l{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}
+.act{background:var(--card);border-radius:14px;padding:14px 16px}
+.ahead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.atype{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--in);color:#fff}
+.when{font-size:17px;font-weight:600}.dw{margin-left:auto;font-size:13px;color:var(--off);font-weight:500}
+.atitle{display:block;font-size:18px;line-height:1.35}.act small{display:block;color:var(--mute);font-size:14px}
+.anote{margin:6px 0 0;font-size:15px;white-space:pre-wrap}.ppl{margin-top:8px;font-size:14px;color:var(--mute)}.ppl .num{font-size:20px;font-weight:700;color:var(--ink)}
+.act .by{margin-top:8px;font-size:12px}
+.cd.a{position:relative}.cd.a::after{content:"";position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--in)}
+.lg.a{background:var(--in);border-radius:50%;width:8px;height:8px}
+.role.k{background:var(--ball)}
+.perm{list-style:none;margin:0;padding:0}.perm li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.perm span{color:var(--mute)}.perm code{font-family:"Barlow Condensed",monospace;font-size:16px;color:var(--ink);background:var(--bg);padding:0 6px;border-radius:4px}
+@media(max-width:380px){.tabs button{font-size:11px}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 16px 0;padding:4px;border-radius:12px;background:var(--card)}
+.seg button{min-height:40px;border:0;border-radius:9px;background:transparent;font-size:15px;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0002}.seg .num{font-size:15px;color:var(--ball)}
+.tabs button{position:relative}.dot{position:absolute;top:8px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#e5402b;border:2px solid var(--bg)}
+.posts{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}
+.post{background:var(--card);border-radius:14px;padding:14px 16px}
+.post.pinned{background:color-mix(in srgb,var(--ball) 9%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ball) 35%,transparent)}
+.pintag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--ball);color:#fff;margin-bottom:6px}
+.ptitle{display:block;font-size:18px;line-height:1.35}
+.pbody{margin:6px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}
+.post-mini.new{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ball) 55%,transparent)}
+.lnk2{background:none;border:0;color:var(--in);text-decoration:underline;font-size:14px;padding:0 4px;min-height:32px}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
 </style>
 
@@ -228,9 +261,14 @@ const toMin=t=>{const m=/^(\d{1,2}):(\d\d)$/.exec(t||'');return m?(+m[1])*60+(+m
 const hm=x=>`${Math.floor(x/60)}:${pad(x%60)}`;
 const nextPrac=(s,dir=1)=>{let d=addD(s,dir);for(let i=0;i<10&&!isPrac(d);i++)d=addD(d,dir);return d};
 const daysTo=s=>Math.round((parse(s)-parse(today()))/864e5);
-const ADMIN=/隊長|教練|幹部|管理/;
-const ROLES=['隊員','隊長','副隊長','教練','幹部','管理者'];
-const RANK=r=>{const i=['教練','管理者','隊長','副隊長','幹部'].indexOf(r);return i<0?9:i};
+const ROLES=['隊員','幹部','副隊長','隊長','教練','球經','管理員'];
+const kindOf=r=>/管理/.test(r||'')?'all':/教練/.test(r||'')?'menu':/球經|經理/.test(r||'')?'roster':/隊長|幹部/.test(r||'')?'board':'';
+const KEYNAME={all:'管理密碼',menu:'教練密碼',roster:'球經密碼',board:'幹部密碼'};
+const KEYDESC={all:'使用所有管理功能，並可以修改每個人的職位與權限',menu:'編輯每日菜單與預設菜單，也能管理佈告欄',roster:'新增、修改、匯入隊員名單，也能管理佈告欄',board:'發布、修改、刪除佈告欄的公告'};
+const noAtt=m=>/球經|經理/.test((m&&m.role)||'');
+const RANK=r=>{r=r||'';const i=['管理','教練','球經','經理','副隊長','隊長','幹部'].findIndex(k=>r.includes(k));return i<0?9:i};
+const ATYPES=['吃消夜','約打球','聚餐','出遊','其他'];
+const LATES=['晚 10 分鐘','晚 30 分鐘','下課才到','8:00 到'];
 const REASONS=['身體不適','課業／考試','家裡有事','校內活動','受傷休養'];
 const codeOf=sid=>String(sid).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(-4);
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -239,27 +277,35 @@ const IC={
  mine:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM9 13.5l2 2 4-4"/>',
  menu:'<path d="M9 7h10M9 12h10M9 17h10"/><circle cx="5" cy="7" r=".6"/><circle cx="5" cy="12" r=".6"/><circle cx="5" cy="17" r=".6"/>',
  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ board:'<path d="M4 10v4h3l7 4.5v-13L7 10H4z"/><path d="M17.5 9a4 4 0 0 1 0 6"/>',
  team:'<circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="8" r="2.5"/><path d="M16 13.5c2.2 0 3.8 1.3 4.5 3.8"/>'
 };
-const TABS=[['today','今日'],['mine','出缺席'],['menu','菜單'],['cal','日曆'],['team','隊員']];
+const TABS=[['today','今日'],['mine','出缺席'],['menu','菜單'],['board','佈告欄'],['cal','日曆'],['team','隊員']];
 const BALL='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#ff7a1a"/><circle cx="9.5" cy="9.5" r="3.5" fill="#fff" opacity=".35"/></svg>';
 const ART=`<svg class="tableart" viewBox="0 0 300 175" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d71b8"/><stop offset="1" stop-color="#1b4f86"/></linearGradient><radialGradient id="bgr" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffd8b4"/><stop offset=".45" stop-color="#ff7a1a"/><stop offset="1" stop-color="#cf5000"/></radialGradient></defs> <ellipse cx="150" cy="158" rx="132" ry="9" fill="#000" opacity=".28"/> <rect x="20" y="34" width="260" height="112" rx="6" fill="url(#tg)" stroke="#fff" stroke-width="4"/> <path d="M22 37h256" stroke="#fff" stroke-opacity=".25" stroke-width="2"/> <line x1="22" y1="90" x2="278" y2="90" stroke="#fff" stroke-width="2"/> <rect x="146" y="22" width="8" height="136" rx="2" fill="#e8eef5"/><path d="M150 24v132" stroke="#8aa0b8" stroke-dasharray="2 3"/> <g transform="rotate(-28 52 72)"><rect x="47" y="86" width="10" height="34" rx="4" fill="#c58b4e"/><circle cx="52" cy="70" r="23" fill="#d23b3b"/><circle cx="45" cy="63" r="8" fill="#fff" opacity=".18"/></g> <g transform="rotate(26 250 108)"><rect x="245" y="122" width="10" height="34" rx="4" fill="#c58b4e"/><circle cx="250" cy="106" r="23" fill="#1d1d22"/><circle cx="243" cy="99" r="8" fill="#fff" opacity=".12"/></g> <path d="M76 58Q140 2 200 48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-dasharray="3 7" stroke-width="2"/> <circle class="ballb" cx="208" cy="54" r="9" fill="url(#bgr)"/></svg>`;
 
-const S={members:[],att:{},menus:{},matches:[],loaded:false,admin:false,key:LS.get('tt_key'),me:LS.get('tt_me2'),tab:'today',day:null,menuDay:null,calM:null,calSel:null,editMenu:false,editDef:false,defMenu:null,draft:null,pin:'',abc:false,err:'',pick:null,shake:false,q:'',conn:'',imp:null};
+const S={members:[],att:{},menus:{},matches:[],acts:[],posts:[],seg:'post',seen:LS.get('tt_seen')||'',loaded:false,perm:{},keys:null,atype:'',key:LS.get('tt_key'),me:LS.get('tt_me2'),tab:'today',day:null,menuDay:null,calM:null,calSel:null,editMenu:false,editDef:false,defMenu:null,draft:null,pin:'',abc:false,err:'',pick:null,shake:false,q:'',conn:'',imp:null};
 const ROOT=$('#root');
 let busy=0;
 
 const me=()=>S.members.find(m=>m.id===S.me);
-const roleAdmin=()=>{const m=me();return !!m&&ADMIN.test(m.role||'')};
-const isAdmin=()=>roleAdmin()&&S.admin;
+const myKind=()=>kindOf((me()||{}).role);
+const can=p=>!!(S.perm&&(S.perm.all||S.perm[p]));
+const needKey=()=>{const k=myKind();return !!k&&!can(k)};
 const att=(d,id)=>S.att[d+'_'+id];
 const nm=x=>Number(x)||0;
-function dayStatus(d){const r={in:[],leave:[],none:[]};S.members.forEach(m=>{const a=att(d,m.id);if(a&&a.s==='in')r.in.push([m,a]);else if(a&&a.s==='leave')r.leave.push([m,a]);else r.none.push([m,null])});return r}
-function recent(id){const t=today();let lv=0,nr=0,inn=0,fr=0;for(let i=1;i<=28;i++){const d=addD(t,-i);if(!isPrac(d))continue;const a=att(d,id);if(!isReq(d)){if(a&&a.s==='in')fr++;continue}if(!a)nr++;else if(a.s==='leave')lv++;else inn++}return{lv,nr,inn,fr}}
+function dayStatus(d){const r={in:[],leave:[],none:[],late:0};S.members.filter(m=>!noAtt(m)).forEach(m=>{const a=att(d,m.id);if(a&&a.s==='in'){r.in.push([m,a]);if(a.late)r.late++}else if(a&&a.s==='leave')r.leave.push([m,a]);else r.none.push([m,null])});return r}
+function recent(id){const t=today();let lv=0,nr=0,inn=0,fr=0,lt=0;for(let i=1;i<=28;i++){const d=addD(t,-i);if(!isPrac(d))continue;const a=att(d,id);if(!isReq(d)){if(a&&a.s==='in')fr++;continue}if(!a)nr++;else if(a.s==='leave')lv++;else{inn++;if(a.late)lt++}}return{lv,nr,inn,fr,lt}}
 const menuOf=d=>{const m=S.menus[d];if(m&&m.items&&m.items.length)return Object.assign({},m,{own:true});const df=S.defMenu;return df&&df.items&&df.items.length?Object.assign({},df,{def:true}):null};
 function timeline(m){let s=toMin(m.start),c=0;return m.items.map(i=>{const k=nm(i.m);let lab;if(s!=null){lab=k?`${hm(s)}–${hm(s+k)}`:`${hm(s)}～`;s+=k}else{lab=k?`${c}–${c+k}′`:`${c}′～`;c+=k}return Object.assign({},i,{lab})})}
 const draftOf=m=>{const d={start:(m&&m.start)||'07:30',items:((m&&m.items)||[]).map(i=>({t:i.t||'',m:i.m??'',d:i.d||''})),note:(m&&m.note)||''};if(!d.items.length)d.items.push({t:'',m:'',d:''});return d};
 const upcoming=()=>S.matches.filter(x=>x.date>=today());
+const upActs=()=>S.acts.filter(x=>x.date>=today());
+const nameOf=id=>{const m=S.members.find(x=>x.id===id);return m?m.name:''};
+const newest=()=>S.posts.reduce((m,p)=>{const t=p.upd||p.at;return t>m?t:m},'');
+const unread=()=>{const n=newest();return !!n&&n>S.seen};
+function markSeen(){const n=newest();if(n&&n>S.seen){S.seen=n;LS.set('tt_seen',n)}}
+const dayWord=s=>{const k=daysTo(s);return k===0?'今天':k===1?'明天':k===2?'後天':k>0?`${k} 天後`:'已結束'};
 
 /* ---------- 與 Google 試算表溝通 ---------- */
 const api=(fn,...a)=>{
@@ -277,7 +323,11 @@ function apply(d){
  S.members=(d.members||[]).slice().sort((a,b)=>RANK(a.role)-RANK(b.role)||a.name.localeCompare(b.name,'zh-Hant'));
  S.att=d.att||{};S.menus=d.menus||{};S.defMenu=d.defMenu||null;
  S.matches=(d.matches||[]).slice().sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
- S.admin=!!d.admin;if(S.key&&!d.admin){S.key=null;LS.set('tt_key',null)}
+ S.acts=(d.acts||[]).slice().sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
+ S.perm=d.perm||{all:!!d.admin};S.keys=d.keys||null;
+ S.posts=(d.posts||[]).slice().sort((a,b)=>(b.pin-a.pin)||String(b.at).localeCompare(String(a.at)));
+ if(S.tab==='board'&&S.seg==='post')markSeen();
+ if(S.key&&!S.perm.all&&!S.perm.menu&&!S.perm.roster&&!S.perm.board){S.key=null;LS.set('tt_key',null)}
  S.loaded=true;S.conn='';render();
 }
 function load(){return api('getData',S.key||'').then(apply).catch(e=>{S.conn=S.loaded?'暫時連不上，顯示的可能不是最新資料。':'讀取資料失敗：'+errMsg(e);render()})}
@@ -285,7 +335,7 @@ function showBusy(){$('#busy').classList.toggle('hide',!busy)}
 async function call(fn,args,ok){
  busy++;showBusy();
  try{apply(await api(fn,...args));if(ok)toast(ok);return true}
- catch(e){const m=errMsg(e);if(m.includes('KEY:')){S.key=null;S.admin=false;LS.set('tt_key',null);render(true);toast('管理密碼不正確或已被更改，請重新輸入')}else toast('沒有存成功：'+m);return false}
+ catch(e){const m=errMsg(e);if(m.includes('KEY:')){S.key=null;S.perm={};LS.set('tt_key',null);render(true);toast('密碼不正確或已被更改，請重新輸入')}else toast('沒有存成功：'+m);return false}
  finally{busy--;showBusy()}
 }
 
@@ -313,42 +363,69 @@ function vLogin(){
 }
 
 function vApp(m){
- const v={today:vToday,mine:vMine,menu:vMenu,cal:vCal,team:vTeam}[S.tab]();
- return `<div class="app"><header class="top">${BALL}<b>桌球校隊</b><span class="who">${esc(m.name)}${roleAdmin()?'・'+esc(m.role):''}</span>${roleAdmin()&&!S.admin?'<button data-act="keySheet">管理登入</button>':''}<button data-act="logout">登出</button></header>${S.conn?`<div class="conn">${esc(S.conn)}</div>`:''}<main>${v}</main></div><nav class="tabs" aria-label="主選單"><div>${TABS.map(([k,l])=>`<button data-act="tab" data-v="${k}" aria-current="${S.tab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>${l}</button>`).join('')}</div></nav>`;
+ if(S.tab==='board'&&S.seg==='post')markSeen();
+ const v={today:vToday,mine:vMine,menu:vMenu,board:vBoard,cal:vCal,team:vTeam}[S.tab]();
+ return `<div class="app"><header class="top">${BALL}<b>桌球校隊</b><span class="who">${esc(m.name)}${m.role&&m.role!=='隊員'?'・'+esc(m.role):''}</span>${needKey()?'<button data-act="keySheet">權限登入</button>':''}<button data-act="logout">登出</button></header>${S.conn?`<div class="conn">${esc(S.conn)}</div>`:''}<main>${v}</main></div><nav class="tabs" aria-label="主選單"><div>${TABS.map(([k,l])=>`<button data-act="tab" data-v="${k}" aria-current="${S.tab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>${l}${k==='board'&&unread()?'<i class="dot" aria-label="有新公告"></i>':''}</button>`).join('')}</div></nav>`;
 }
 
 function vToday(){
- const t=today(),A=isAdmin();
+ const t=today(),A=can('all'),mm0=me();
  if(!S.day)S.day=isPrac(t)?t:nextPrac(t);
- const d=S.day,req=isReq(d),off=offWord(d),st=dayStatus(d),n=S.members.length||1,pct=x=>(x/n*100).toFixed(1);
+ const d=S.day,req=isReq(d),off=offWord(d),st=dayStatus(d),n=(st.in.length+st.leave.length+st.none.length)||1,pct=x=>(x/n*100).toFixed(1);
  const lbl=d===t?'今天':d<t?'已結束':`${daysTo(d)} 天後`;
  const a=att(d,S.me),locked=d<t&&!A;
- let h=`<div class="board"><div class="tb"><div class="bnav"><button class="ib" data-act="dayNav" data-v="-1" aria-label="上一次練習"${d<=addD(t,-35)?' disabled':''}>‹</button><div class="bdate"><span class="num big">${md(d)}</span><span>${wd(d)}・${req?'必到練習':'自由練習・不記缺席'}・${lbl}</span></div><button class="ib" data-act="dayNav" data-v="1" aria-label="下一次練習">›</button></div><div class="score"><div><span class="num">${st.in.length}</span><small>出席</small></div><div class="lv"><span class="num">${st.leave.length}</span><small>${off}</small></div><div class="nr"><span class="num">${st.none.length}</span><small>未回覆</small></div></div><div class="bar" aria-hidden="true"><i class="b-in" style="width:${pct(st.in.length)}%"></i><i class="b-lv" style="width:${pct(st.leave.length)}%"></i></div></div>${!isPrac(t)&&d===nextPrac(t)?`<p class="note-day">今天（${wd(t)}）沒有練習，以下是下一次練習。</p>`:''}</div><div class="sec">`;
+ let h=`<div class="board"><div class="tb"><div class="bnav"><button class="ib" data-act="dayNav" data-v="-1" aria-label="上一次練習"${d<=addD(t,-35)?' disabled':''}>‹</button><div class="bdate"><span class="num big">${md(d)}</span><span>${wd(d)}・${req?'必到練習':'自由練習・不記缺席'}・${lbl}</span></div><button class="ib" data-act="dayNav" data-v="1" aria-label="下一次練習">›</button></div><div class="score"><div><span class="num">${st.in.length}</span><small>出席${st.late?`（${st.late} 晚到）`:''}</small></div><div class="lv"><span class="num">${st.leave.length}</span><small>${off}</small></div><div class="nr"><span class="num">${st.none.length}</span><small>未回覆</small></div></div><div class="bar" aria-hidden="true"><i class="b-in" style="width:${pct(st.in.length)}%"></i><i class="b-lv" style="width:${pct(st.leave.length)}%"></i></div></div>${!isPrac(t)&&d===nextPrac(t)?`<p class="note-day">今天（${wd(t)}）沒有練習，以下是下一次練習。</p>`:''}</div><div class="sec">`;
+ const tp=S.posts.find(p=>p.pin)||S.posts.find(p=>daysTo(String(p.upd||p.at).slice(0,10))>=-7);
+ if(tp)h+=`<div class="card post-mini${unread()?' new':''}"><div class="mhead"><div><small>${tp.pin?'置頂公告':'最新公告'}${unread()?'・有新公告':''}</small><b>${esc(tp.title)}</b></div><button class="btn sm" data-act="gotoBoard" data-v="post">佈告欄</button></div>${tp.body?`<p class="pbody clamp">${esc(tp.body)}</p>`:''}</div>`;
  const nx=upcoming()[0];
  if(nx&&daysTo(nx.date)<=30){const k=daysTo(nx.date);h+=`<div class="card match"><span class="cdd num">${k===0?'今':k}</span><div><small>${k===0?'今天比賽':`距離比賽還有 ${k} 天`}</small><b>${esc(nx.name)}</b><small>${md(nx.date)}（${wdc(nx.date)}）${nx.time?' '+esc(nx.time):''}${nx.place?'・'+esc(nx.place):''}</small></div></div>`}
- const second=req?`<button class="btn${a&&a.s==='leave'?' acc':''}" data-act="askLeave" data-v="${d}">${a&&a.s==='leave'?'修改請假':'我要請假'}</button>`:`<button class="btn${a&&a.s==='leave'?' acc':''}" data-act="setOut" data-v="${d}">這次不來</button>`;
- h+=`<div class="card me"><small>我的回覆${req?'':'（自由練習，不記缺席）'}</small><b>${a?(a.s==='in'?'會出席':req?'已請假':'這次不來'):'尚未回覆'}</b>${a&&a.s==='leave'&&a.reason?`<span class="mute">${esc(a.reason)}</span>`:''}${locked?'<p class="mute">這次練習已結束，無法更改。</p>':`<div class="two"><button class="btn${a&&a.s==='in'?' pri':''}" data-act="setIn" data-v="${d}">會出席</button>${second}</div>`}</div>`;
+ if(noAtt(mm0))h+=`<div class="card me"><small>我的回覆</small><b>${esc(mm0.role)}不用回覆出缺席</b><p class="mute" style="margin:4px 0 0">你可以在這裡看大家的出席狀況。</p></div>`;
+ else{
+  const second=req?`<button class="btn${a&&a.s==='leave'?' acc':''}" data-act="askLeave" data-v="${d}">${a&&a.s==='leave'?'修改請假':'我要請假'}</button>`:`<button class="btn${a&&a.s==='leave'?' acc':''}" data-act="setOut" data-v="${d}">這次不來</button>`;
+  const lateBox=a&&a.s==='in'&&!locked?`<button class="chk${a.late?' on':''}" data-act="toggleLate" data-v="${d}" role="checkbox" aria-checked="${!!a.late}"><i aria-hidden="true"></i><span>會晚到${a.late&&a.reason?'：'+esc(a.reason):''}</span></button>`:'';
+  h+=`<div class="card me"><small>我的回覆${req?'':'（自由練習，不記缺席）'}</small><b>${a?(a.s==='in'?(a.late?'會出席・晚到':'會出席'):req?'已請假':'這次不來'):'尚未回覆'}</b>${a&&a.s==='leave'&&a.reason?`<span class="mute">${esc(a.reason)}</span>`:''}${locked?'<p class="mute">這次練習已結束，無法更改。</p>':`<div class="two"><button class="btn${a&&a.s==='in'?' pri':''}" data-act="setIn" data-v="${d}">會出席</button>${second}</div>${lateBox}`}</div>`;
+ }
  const mm=menuOf(d);
  if(mm){const tl=timeline(mm);h+=`<div class="card"><div class="mhead"><div><small>練習菜單${mm.def?'（預設）':''}</small><b>${toMin(mm.start)!=null?hm(toMin(mm.start))+' 開始・':''}${tl.length} 項</b></div><button class="btn sm" data-act="gotoMenu" data-v="${d}">看完整菜單</button></div><ol class="mini">${tl.slice(0,4).map(i=>`<li><span>${esc(i.t)}</span><span class="num">${esc(i.lab)}</span></li>`).join('')}${tl.length>4?`<li class="mute">還有 ${tl.length-4} 項…</li>`:''}</ol></div>`}
- else h+=`<div class="card"><div class="mhead"><div><small>練習菜單</small><b>尚未公布</b></div>${A?`<button class="btn sm" data-act="gotoMenu" data-v="${d}">去安排</button>`:''}</div></div>`;
- const grp=(title,arr,k,copy)=>`<div class="grp"><div class="gh"><b>${title}</b><span class="num">${arr.length}</span>${copy&&arr.length?`<button class="btn sm" data-act="${copy}">複製名單</button>`:''}</div>${arr.length?`<ul class="names ${k}">${arr.map(([m,x])=>`<li${A?` data-act="adminSet" data-v="${esc(m.id)}" role="button" tabindex="0"`:''}><span>${esc(m.name)}</span>${k==='leave'&&(x.reason||req)?`<small>${esc(x.reason||'未填原因')}</small>`:''}</li>`).join('')}</ul>`:'<p class="mute">目前沒有。</p>'}</div>`;
+ else h+=`<div class="card"><div class="mhead"><div><small>練習菜單</small><b>尚未公布</b></div>${can('menu')?`<button class="btn sm" data-act="gotoMenu" data-v="${d}">去安排</button>`:''}</div></div>`;
+ const ua=upActs().filter(x=>daysTo(x.date)<=7);
+ if(ua.length)h+=`<div class="card"><div class="mhead"><div><small>近期活動</small><b>${ua.length} 個活動</b></div><button class="btn sm" data-act="gotoBoard" data-v="act">看活動</button></div><ol class="mini">${ua.slice(0,3).map(x=>`<li><span>${esc(x.title)}</span><span class="num">${md(x.date)} ${dayWord(x.date)}・${x.people.length} 人</span></li>`).join('')}</ol></div>`;
+ const grp=(title,arr,k,copy)=>`<div class="grp"><div class="gh"><b>${title}</b><span class="num">${arr.length}</span>${copy&&arr.length?`<button class="btn sm" data-act="${copy}">複製名單</button>`:''}</div>${arr.length?`<ul class="names ${k}">${arr.map(([m,x])=>`<li${A?` data-act="adminSet" data-v="${esc(m.id)}" role="button" tabindex="0"`:''}><span>${esc(m.name)}</span>${k==='in'&&x.late?`<em class="late">晚到${x.reason?'・'+esc(x.reason):''}</em>`:''}${k==='leave'&&(x.reason||req)?`<small>${esc(x.reason||'未填原因')}</small>`:''}</li>`).join('')}</ul>`:'<p class="mute">目前沒有。</p>'}</div>`;
  if(!S.members.length)h+='<div class="empty">名單是空的。請到「隊員」分頁匯入 Excel。</div>';
- else h+=grp('出席',st.in,'in','copyIn')+grp(off,st.leave,'leave','copyLeave')+grp('未回覆',st.none,'none','copyNone')+(req?'':'<p class="hint">週四、週五是自由練習：不回覆也不會記缺席，回覆只是讓大家知道誰會來。</p>')+(A?`<p class="hint">你是管理者：點任何名字可以替隊員改成出席、${off}或清除。</p>`:'')+(roleAdmin()&&!S.admin?'<p class="hint">按右上角「管理登入」輸入管理密碼，就能使用管理功能。</p>':'');
+ else h+=grp('出席',st.in,'in','copyIn')+grp(off,st.leave,'leave','copyLeave')+grp('未回覆',st.none,'none','copyNone')+(req?'':'<p class="hint">週四、週五是自由練習：不回覆也不會記缺席，回覆只是讓大家知道誰會來。</p>')+(A?`<p class="hint">你是管理員：點任何名字可以替隊員改成出席、晚到、${off}或清除。</p>`:'')+(needKey()?'<p class="hint">按右上角「權限登入」輸入密碼，就能使用你職位的管理功能。</p>':'');
  return h+'</div>';
 }
 
 function vMine(){
- const t=today();let d=isPrac(t)?t:nextPrac(t);const days=[];for(let i=0;i<10;i++){days.push(d);d=nextPrac(d)}
- const r=recent(S.me);let lastWk='',h='<div class="sec"><h2>我的出缺席</h2><p class="mute">週一到週三是必到練習，不能來要請假；週四、週五是自由練習，不記缺席，但回覆一下讓大家知道誰會來。</p><ul class="mlist">';
+ const t=today(),m0=me();
+ if(noAtt(m0))return `<div class="sec"><h2>我的出缺席</h2><div class="empty">你的職位是「${esc(m0.role)}」，不用回覆出缺席，也不會列入出缺席統計。</div></div>`;
+ let d=isPrac(t)?t:nextPrac(t);const days=[];for(let i=0;i<10;i++){days.push(d);d=nextPrac(d)}
+ const r=recent(S.me);let lastWk='',h='<div class="sec"><h2>我的出缺席</h2><p class="mute">週一到週三是必到練習，不能來要請假；週四、週五是自由練習，不記缺席，但回覆一下讓大家知道誰會來。會來但比較晚，就按「晚到」。</p><ul class="mlist">';
  days.forEach(x=>{const dd=parse(x);const mon=addD(x,-((dd.getDay()+6)%7));if(mon!==lastWk){lastWk=mon;const k=Math.round(daysTo(mon)/7);h+=`<li class="wkh">${k<=0?'本週':k===1?'下週':md(mon)+' 那週'}</li>`}
   const req=isReq(x),a=att(x,S.me),cls=a?(a.s==='in'?'in':'lv'):'nr';
-  h+=`<li class="mrow"><div class="dt"><span class="num">${md(x)}</span><small>${wd(x)}${x===t?'・今天':''}</small></div><div class="st ${cls}">${a?(a.s==='in'?'出席':offWord(x)):'未回覆'}${req?'':'<span class="tag">自由</span>'}${a&&a.s==='leave'&&a.reason?`<small>${esc(a.reason)}</small>`:''}</div><div class="acts"><button class="btn sm${a&&a.s==='in'?' pri':''}" data-act="setIn" data-v="${x}">出席</button>${req?`<button class="btn sm${a&&a.s==='leave'?' acc':''}" data-act="askLeave" data-v="${x}">請假</button>`:`<button class="btn sm${a&&a.s==='leave'?' acc':''}" data-act="setOut" data-v="${x}">不來</button>`}</div></li>`});
- h+=`</ul><div class="card" style="margin-top:20px"><small>近四週必到練習（週一至三，不含今天）</small><div class="stats"><div><span class="num" style="color:var(--in)">${r.inn}</span><span class="mute">出席</span></div><div><span class="num" style="color:var(--off)">${r.lv}</span><span class="mute">請假</span></div><div><span class="num">${r.nr}</span><span class="mute">未回覆</span></div></div><p class="mute" style="margin:10px 0 0;text-align:center">週四、五自由練習來了 <b class="num" style="font-size:18px;color:var(--ink)">${r.fr}</b> 次</p></div></div>`;
+  h+=`<li class="mrow"><div class="dt"><span class="num">${md(x)}</span><small>${wd(x)}${x===t?'・今天':''}</small></div><div class="st ${cls}">${a?(a.s==='in'?(a.late?'出席・晚到':'出席'):offWord(x)):'未回覆'}${req?'':'<span class="tag">自由</span>'}${a&&a.reason?`<small>${esc(a.reason)}</small>`:''}</div><div class="acts"><button class="btn sm${a&&a.s==='in'&&!a.late?' pri':''}" data-act="setIn" data-v="${x}">出席</button><button class="btn sm${a&&a.late?' pri':''}" data-act="askLate" data-v="${x}">晚到</button>${req?`<button class="btn sm${a&&a.s==='leave'?' acc':''}" data-act="askLeave" data-v="${x}">請假</button>`:`<button class="btn sm${a&&a.s==='leave'?' acc':''}" data-act="setOut" data-v="${x}">不來</button>`}</div></li>`});
+ h+=`</ul><div class="card" style="margin-top:20px"><small>近四週必到練習（週一至三，不含今天）</small><div class="stats"><div><span class="num" style="color:var(--in)">${r.inn}</span><span class="mute">出席${r.lt?`（${r.lt} 次晚到）`:''}</span></div><div><span class="num" style="color:var(--off)">${r.lv}</span><span class="mute">請假</span></div><div><span class="num">${r.nr}</span><span class="mute">未回覆</span></div></div><p class="mute" style="margin:10px 0 0;text-align:center">週四、五自由練習來了 <b class="num" style="font-size:18px;color:var(--ink)">${r.fr}</b> 次</p></div></div>`;
  return h;
 }
 
+function vBoard(){
+ return `<div class="seg" role="tablist"><button role="tab" aria-selected="${S.seg==='post'}" data-act="seg" data-v="post">公告${S.posts.length?` <span class="num">${S.posts.length}</span>`:''}</button><button role="tab" aria-selected="${S.seg==='act'}" data-act="seg" data-v="act">活動${upActs().length?` <span class="num">${upActs().length}</span>`:''}</button></div>`+(S.seg==='act'?vAct():vPosts());
+}
+function vPosts(){
+ const B=can('board'),k=myKind();
+ const card=p=>`<li class="post${p.pin?' pinned':''}">${p.pin?'<span class="pintag">置頂</span>':''}<b class="ptitle">${esc(p.title)}</b>${p.body?`<p class="pbody">${esc(p.body)}</p>`:''}<div class="pmeta"><span>${esc(p.by||'')}・${esc(fmtAt(p.at))}${p.upd?'（已編輯）':''}</span>${B?`<button class="btn sm" data-act="editPost" data-v="${esc(p.id)}">編輯</button>`:''}</div></li>`;
+ return `<div class="sec"><div class="mhead"><h2>公告</h2>${B?'<button class="btn sm pri" data-act="addPost">＋ 發布公告</button>':''}</div>${k&&!B?`<p class="mute">你是${esc(me().role)}，輸入${KEYNAME[k]}後就能發布公告。<button class="lnk2" data-act="keySheet">輸入密碼</button></p>`:''}${S.posts.length?`<ul class="posts">${S.posts.map(card).join('')}</ul>`:'<div class="empty">目前沒有公告。</div>'}</div>`;
+}
+const fmtAt=t=>{t=String(t||'');const d=t.slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(d))return t;const k=daysTo(d);return (k===0?'今天':k===-1?'昨天':md(d)+'（'+wdc(d)+'）')+(t.length>11?' '+t.slice(11,16):'')};
+function vAct(){
+ const up=upActs(),past=S.acts.filter(x=>x.date<today()).reverse();
+ const card=x=>{const joined=x.people.includes(S.me),mine=x.by===S.me,ed=mine||can('all');
+  return `<li class="act"><div class="ahead"><span class="atype">${esc(x.type||'活動')}</span><span class="when num">${md(x.date)}（${wdc(x.date)}）${x.time?' '+esc(x.time):''}</span><span class="dw">${dayWord(x.date)}</span></div><b class="atitle">${esc(x.title)}</b>${x.place?`<small>地點：${esc(x.place)}</small>`:''}${x.note?`<p class="anote">${esc(x.note)}</p>`:''}<div class="ppl"><span class="num">${x.people.length}</span> 人參加${x.people.length?'：'+x.people.map(id=>esc(nameOf(id))).filter(Boolean).join('、'):''}</div><div class="ma">${x.date>=today()?`<button class="btn sm${joined?'':' pri'}" data-act="joinAct" data-v="${esc(x.id)}">${joined?'取消參加':'我要參加'}</button>`:''}${ed?`<button class="btn sm" data-act="editAct" data-v="${esc(x.id)}">編輯</button>`:''}</div><small class="by">由 ${esc(x.byName||'隊員')} 發起</small></li>`};
+ return `<div class="sec"><div class="mhead"><h2>活動</h2><button class="btn sm pri" data-act="addAct">＋ 發起活動</button></div><p class="mute">吃消夜、假日約打球、聚餐……每個人都可以發起，想去的按「我要參加」。</p>${up.length?`<ul class="acts-l">${up.map(card).join('')}</ul>`:'<div class="empty">目前沒有活動，來發起一個吧！</div>'}${past.length?`<details><summary>過去的活動（${past.length}）</summary><ul class="acts-l">${past.map(card).join('')}</ul></details>`:''}</div>`;
+}
+
 function vMenu(){
- const t=today(),A=isAdmin();
+ const t=today(),A=can('menu');
  if(!S.menuDay)S.menuDay=isPrac(t)?t:nextPrac(t);
  const mon=addD(t,-((parse(t).getDay()+6)%7));
  const chips=[0,1,2,3,4,7,8,9,10,11].map(n=>addD(mon,n));if(!chips.includes(S.menuDay))chips.unshift(S.menuDay);
@@ -371,26 +448,32 @@ function vMenu(){
 }
 
 function vCal(){
- const t=today(),A=isAdmin();if(!S.calM)S.calM=t.slice(0,7);if(!S.calSel)S.calSel=t;
+ const t=today(),A=can('all');if(!S.calM)S.calM=t.slice(0,7);if(!S.calSel)S.calSel=t;
  const[y,mo]=S.calM.split('-').map(Number),lead=new Date(y,mo-1,1).getDay(),nd=new Date(y,mo,0).getDate();
- const byD={};S.matches.forEach(x=>(byD[x.date]=byD[x.date]||[]).push(x));
+ const byD={},byA={};S.matches.forEach(x=>(byD[x.date]=byD[x.date]||[]).push(x));S.acts.forEach(x=>(byA[x.date]=byA[x.date]||[]).push(x));
  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
- for(let n=1;n<=nd;n++){const ds=`${y}-${pad(mo)}-${pad(n)}`;cells+=`<button class="cd${isReq(ds)?' p':isPrac(ds)?' f':''}${byD[ds]?' m':''}${ds===t?' t':''}${ds===S.calSel?' s':''}" data-act="calSel" data-v="${ds}" aria-label="${mo}月${n}日${isReq(ds)?'，必到練習':isPrac(ds)?'，自由練習':''}${byD[ds]?'，有比賽':''}"><span class="num">${n}</span></button>`}
+ for(let n=1;n<=nd;n++){const ds=`${y}-${pad(mo)}-${pad(n)}`;cells+=`<button class="cd${isReq(ds)?' p':isPrac(ds)?' f':''}${byD[ds]?' m':''}${byA[ds]?' a':''}${ds===t?' t':''}${ds===S.calSel?' s':''}" data-act="calSel" data-v="${ds}" aria-label="${mo}月${n}日${isReq(ds)?'，必到練習':isPrac(ds)?'，自由練習':''}${byD[ds]?'，有比賽':''}${byA[ds]?'，有活動':''}"><span class="num">${n}</span></button>`}
  const sel=S.calSel,sm=byD[sel]||[];
  let det=`<div class="card"><small>${md(sel)}（${wdc(sel)}）</small>`;
  if(isPrac(sel)){const st=dayStatus(sel);det+=`<div class="mhead"><b>${isReq(sel)?'必到練習日':'自由練習日（不記缺席）'}</b>${sel>=addD(t,-35)?`<button class="btn sm" data-act="gotoDay" data-v="${sel}">出席名單</button>`:''}</div>${sel>=addD(t,-35)?`<p class="mute" style="margin:4px 0 0">出席 ${st.in.length}・${offWord(sel)} ${st.leave.length}・未回覆 ${st.none.length}</p>`:''}`}
  sm.forEach(x=>{det+=`<div class="mhead" style="margin-top:10px"><b style="color:var(--off)">${esc(x.name)}</b>${A?`<button class="btn sm" data-act="editMatch" data-v="${esc(x.id)}">編輯</button>`:''}</div><p class="mute" style="margin:2px 0 0">${esc([x.time,x.place].filter(Boolean).join('・')||'時間地點未定')}</p>`});
- if(!isPrac(sel)&&!sm.length)det+='<p class="mute" style="margin:4px 0 0">這天沒有練習或比賽。</p>';
+ (byA[sel]||[]).forEach(x=>{det+=`<div class="mhead" style="margin-top:10px"><b style="color:var(--in)">${esc(x.title)}</b><button class="btn sm" data-act="gotoBoard" data-v="act">看活動</button></div><p class="mute" style="margin:2px 0 0">${esc([x.type,x.time,x.place].filter(Boolean).join('・'))}・${x.people.length} 人參加</p>`});
+ if(!isPrac(sel)&&!sm.length&&!(byA[sel]||[]).length)det+='<p class="mute" style="margin:4px 0 0">這天沒有練習、比賽或活動。</p>';
  det+='</div>';
  const up=upcoming(),past=S.matches.filter(x=>x.date<t).reverse();
- return `<div class="sec"><div class="chd"><button class="ib" data-act="calNav" data-v="-1" aria-label="上個月">‹</button><b>${y} 年 ${mo} 月</b><button class="ib" data-act="calNav" data-v="1" aria-label="下個月">›</button></div><div class="g7 wk">${[...WD].map(c=>`<span>${c}</span>`).join('')}</div><div class="g7">${cells}</div><div class="legend"><span><i class="lg p"></i>必到練習（一至三）</span><span><i class="lg f"></i>自由練習（四、五）</span><span><i class="lg m"></i>比賽</span></div>${det} <div class="mhead" style="margin-top:22px"><h2>比賽行程</h2>${A?'<button class="btn sm pri" data-act="addMatch">＋ 新增比賽</button>':''}</div>${up.length?`<ul class="mts">${up.map(mtRow).join('')}</ul>`:'<div class="empty">目前沒有排定的比賽。</div>'}${past.length?`<details><summary>過去的比賽（${past.length}）</summary><ul class="mts">${past.map(mtRow).join('')}</ul></details>`:''}<p class="mute">想收到手機提醒：按「加入 Google 日曆」，存進自己的日曆並設定通知。</p></div>`;
+ return `<div class="sec"><div class="chd"><button class="ib" data-act="calNav" data-v="-1" aria-label="上個月">‹</button><b>${y} 年 ${mo} 月</b><button class="ib" data-act="calNav" data-v="1" aria-label="下個月">›</button></div><div class="g7 wk">${[...WD].map(c=>`<span>${c}</span>`).join('')}</div><div class="g7">${cells}</div><div class="legend"><span><i class="lg p"></i>必到練習（一至三）</span><span><i class="lg f"></i>自由練習（四、五）</span><span><i class="lg m"></i>比賽</span><span><i class="lg a"></i>活動</span></div>${det} <div class="mhead" style="margin-top:22px"><h2>比賽行程</h2>${A?'<button class="btn sm pri" data-act="addMatch">＋ 新增比賽</button>':''}</div>${up.length?`<ul class="mts">${up.map(mtRow).join('')}</ul>`:'<div class="empty">目前沒有排定的比賽。</div>'}${past.length?`<details><summary>過去的比賽（${past.length}）</summary><ul class="mts">${past.map(mtRow).join('')}</ul></details>`:''}<p class="mute">想收到手機提醒：按「加入 Google 日曆」，存進自己的日曆並設定通知。</p></div>`;
 }
-function mtRow(x){const k=daysTo(x.date),A=isAdmin();return `<li class="mt"><div class="mdate"><span class="num">${md(x.date)}</span><small>${wd(x.date)}</small></div><div><b>${esc(x.name)}</b><small>${esc([x.time,x.place].filter(Boolean).join('・')||'時間地點未定')}</small>${x.note?`<small style="white-space:pre-wrap">${esc(x.note)}</small>`:''}<div class="ma">${k>=0?`<a class="btn sm" href="${esc(gcal(x))}" target="_blank" rel="noopener">加入 Google 日曆</a>`:''}${A?`<button class="btn sm" data-act="editMatch" data-v="${esc(x.id)}">編輯</button>`:''}</div></div><div class="cdn">${k>0?`<span class="num">${k}</span><small>天後</small>`:k===0?'<span class="num">今天</span>':'<small>已結束</small>'}</div></li>`}
+function mtRow(x){const k=daysTo(x.date),A=can('all');return `<li class="mt"><div class="mdate"><span class="num">${md(x.date)}</span><small>${wd(x.date)}</small></div><div><b>${esc(x.name)}</b><small>${esc([x.time,x.place].filter(Boolean).join('・')||'時間地點未定')}</small>${x.note?`<small style="white-space:pre-wrap">${esc(x.note)}</small>`:''}<div class="ma">${k>=0?`<a class="btn sm" href="${esc(gcal(x))}" target="_blank" rel="noopener">加入 Google 日曆</a>`:''}${A?`<button class="btn sm" data-act="editMatch" data-v="${esc(x.id)}">編輯</button>`:''}</div></div><div class="cdn">${k>0?`<span class="num">${k}</span><small>天後</small>`:k===0?'<span class="num">今天</span>':'<small>已結束</small>'}</div></li>`}
 function gcal(x){const d=x.date.replace(/-/g,'');let dates;if(/^\d\d:\d\d$/.test(x.time||'')){const[h,mi]=x.time.split(':').map(Number),e=Math.min(h*60+mi+120,23*60+59);dates=`${d}T${pad(h)}${pad(mi)}00/${d}T${pad(Math.floor(e/60))}${pad(e%60)}00`}else dates=`${d}/${addD(x.date,1).replace(/-/g,'')}`;return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('桌球隊｜'+x.name)+'&dates='+dates+'&location='+encodeURIComponent(x.place||'')+'&details='+encodeURIComponent(x.note||'')}
 
 function vTeam(){
- const A=isAdmin();
- return `<div class="sec"><div class="mhead"><h2>隊員名單</h2><span class="mute num" style="font-size:18px">${S.members.length} 人</span></div>${A?'<div class="two"><button class="btn pri" data-act="import">匯入 Excel</button><button class="btn" data-act="addMember">＋ 新增隊員</button></div>':''}${roleAdmin()&&!S.admin?'<button class="btn pri wide" style="margin-top:12px" data-act="keySheet">輸入管理密碼</button>':''}<input type="search" id="q" style="margin-top:12px" placeholder="搜尋姓名或班級" value="${esc(S.q)}" aria-label="搜尋隊員"> <ul class="roster">${S.members.map(m=>{const r=A?recent(m.id):null;return `<li data-n="${esc((m.name||'')+' '+(m.cls||''))}"${A?` data-act="editMember" data-v="${esc(m.id)}" role="button" tabindex="0"`:''}><div><b>${esc(m.name)}</b><small>${esc(m.cls||'')}${A&&m.sid?(m.cls?'・':'')+'學號 '+esc(m.sid):''}</small></div>${m.role&&m.role!=='隊員'?`<span class="role">${esc(m.role)}</span>`:''}${A?`<span class="stat"><span class="num">${r.lv}</span> 假・<span class="num">${r.nr}</span> 未回</span>`:''}</li>`}).join('')}</ul> ${A?'<p class="mute">右側是近四週必到練習（週一至三）請假與未回覆的次數。點隊員可修改資料或職位。</p>':''}<div class="card" style="margin-top:16px"><small>關於登入</small><p class="mute" style="margin:4px 0 0">學號最後四碼只是用來辨識身分，不是密碼。管理功能另外需要管理密碼，密碼放在試算表的「設定」工作表。</p></div></div>`;
+ const R=can('roster'),ALL=can('all'),k=myKind();
+ let h=`<div class="sec"><div class="mhead"><h2>隊員名單</h2><span class="mute num" style="font-size:18px">${S.members.length} 人</span></div>${R?'<div class="two"><button class="btn pri" data-act="import">匯入 Excel</button><button class="btn" data-act="addMember">＋ 新增隊員</button></div>':''}${needKey()?`<button class="btn pri wide" style="margin-top:12px" data-act="keySheet">輸入${KEYNAME[k]}</button>`:''}<input type="search" id="q" style="margin-top:12px" placeholder="搜尋姓名或班級" value="${esc(S.q)}" aria-label="搜尋隊員">`;
+ h+=`<ul class="roster">${S.members.map(m=>{const r=R&&!noAtt(m)?recent(m.id):null;return `<li data-n="${esc((m.name||'')+' '+(m.cls||''))}"${R?` data-act="editMember" data-v="${esc(m.id)}" role="button" tabindex="0"`:''}><div><b>${esc(m.name)}</b><small>${esc(m.cls||'')}${R&&m.sid?(m.cls?'・':'')+'學號 '+esc(m.sid):''}${noAtt(m)?((m.cls||(R&&m.sid))?'・':'')+'不用點名':''}</small></div>${m.role&&m.role!=='隊員'?`<span class="role${kindOf(m.role)?' k':''}">${esc(m.role)}</span>`:''}${r?`<span class="stat"><span class="num">${r.lv}</span> 假・<span class="num">${r.nr}</span> 未回${r.lt?`・<span class="num">${r.lt}</span> 晚`:''}</span>`:''}</li>`}).join('')}</ul>`;
+ if(R)h+=`<p class="mute">右側是近四週必到練習（週一至三）的請假、未回覆與晚到次數。點隊員可以修改資料${ALL?'與職位':''}。</p>`;
+ if(ALL){const K=S.keys||{};h+=`<div class="card" style="margin-top:16px"><small>權限設定（只有管理員看得到）</small><p class="mute" style="margin:4px 0 10px">點隊員就能改職位。各職位登入後，要再輸入自己職位的密碼才有權限：</p><ul class="perm"><li><b>管理員</b><span>所有功能、改職位與密碼</span><button class="btn sm" data-act="roleKey" data-v="all">改密碼</button></li><li><b>教練</b><span>只能編輯菜單・密碼 <code>${esc(K.menu||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="menu">改密碼</button></li><li><b>球經</b><span>只能管理名單・不用點名・密碼 <code>${esc(K.roster||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="roster">改密碼</button></li><li><b>隊長、幹部</b><span>只能管佈告欄・密碼 <code>${esc(K.board||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="board">改密碼</button></li><li><b>隊員</b><span>回覆出缺席、發起和參加活動</span></li></ul><p class="mute" style="margin:8px 0 0">佈告欄：隊長、副隊長、幹部、教練、球經、管理員都能發布、修改、刪除。比賽行程和替別人改出缺席，目前只有管理員可以。</p></div>`}
+ h+=`<div class="card" style="margin-top:16px"><small>關於登入</small><p class="mute" style="margin:4px 0 0">學號最後四碼只是用來辨識身分，不是密碼。管理員、教練、球經、隊長和幹部，另外需要自己職位的密碼才能使用管理功能。</p></div></div>`;
+ return h;
 }
 function filterRoster(){const q=S.q.trim().toLowerCase();document.querySelectorAll('.roster li').forEach(li=>li.classList.toggle('hide',!!q&&!li.dataset.n.toLowerCase().includes(q)))}
 
@@ -400,17 +483,24 @@ function openSheet(html){shp.innerHTML='<button class="ib shx" data-act="closeSh
 function closeSheet(){sheet.classList.add('hide');shp.innerHTML=''}
 let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>el.classList.add('hide'),2800)}
 function copy(txt){const fb=()=>openSheet(`<h3>複製文字</h3><p class="mute">長按下面的文字全選後複製。</p><textarea rows="6" readonly>${esc(txt)}</textarea>`);try{navigator.clipboard.writeText(txt).then(()=>toast('已複製，可以貼到 LINE 群組'),fb)}catch(e){fb()}}
-const setAtt=(d,id,s,reason)=>call('setAtt',[S.key||'',id,d,s||'',reason||''],s==='in'?'已回覆：會出席':s==='leave'?(isReq(d)?'已送出請假':'已回覆：這次不來'):'已清除回覆');
+const setAtt=(d,id,s,reason)=>call('setAtt',[S.key||'',id,d,s||'',reason||''],s==='in'?'已回覆：會出席':s==='late'?'已回覆：會晚到':s==='leave'?(isReq(d)?'已送出請假':'已回覆：這次不來'):'已清除回覆');
 
-function keySheet(){const m=me();openSheet(`<h3>管理密碼</h3><p class="mute">你的職位是「${esc(m?m.role:'')}」。輸入管理密碼後，就能編輯菜單、比賽、名單與出席狀態。密碼在試算表的「設定」工作表。</p><label>管理密碼<input id="k-in" type="password" autocomplete="current-password"></label><p class="err2" id="k-err"></p><div class="two"><button class="btn" data-act="closeSheet">先不用</button><button class="btn pri" data-act="sendKey">確認</button></div>`)}
+function keySheet(){const m=me(),k=myKind()||'all';openSheet(`<h3>${KEYNAME[k]}</h3><p class="mute">你的職位是「${esc(m?m.role:'')}」。輸入${KEYNAME[k]}後，就能${KEYDESC[k]}。密碼請向管理員索取。</p><label>${KEYNAME[k]}<input id="k-in" type="password" autocomplete="current-password"></label><p class="err2" id="k-err"></p><div class="two"><button class="btn" data-act="closeSheet">先不用</button><button class="btn pri" data-act="sendKey">確認</button></div>`)}
 function leaveSheet(d,id){const m=S.members.find(x=>x.id===id),a=att(d,id),self=id===S.me;
  openSheet(`<h3>${md(d)}（${wdc(d)}）請假${self?'':'・'+esc(m?m.name:'')}</h3><p class="lbl">快速選擇</p><div class="chips">${REASONS.map(r=>`<button class="chip" data-act="reason" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div><label>請假原因<textarea id="lv-r" rows="3" maxlength="100" placeholder="例：段考前要補習">${esc(a&&a.s==='leave'?a.reason:'')}</textarea></label><div class="two">${a?`<button class="btn" data-act="clearAtt" data-v="${d}" data-m="${esc(id)}">清除回覆</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn acc" data-act="sendLeave" data-v="${d}" data-m="${esc(id)}">送出請假</button></div>`)}
 function adminSheet(d,id){const m=S.members.find(x=>x.id===id);if(!m)return;const a=att(d,id);
- openSheet(`<h3>${esc(m.name)}・${md(d)}（${wdc(d)}）</h3><p class="mute">目前：${a?(a.s==='in'?'出席':offWord(d)+(a.reason?'（'+esc(a.reason)+'）':'')):'未回覆'}</p><div class="g3"><button class="btn pri" data-act="aset" data-v="in" data-m="${esc(id)}" data-d="${d}">出席</button><button class="btn acc" data-act="aset" data-v="leave" data-m="${esc(id)}" data-d="${d}">${offWord(d)}</button><button class="btn" data-act="aset" data-v="clear" data-m="${esc(id)}" data-d="${d}">清除</button></div>`)}
+ openSheet(`<h3>${esc(m.name)}・${md(d)}（${wdc(d)}）</h3><p class="mute">目前：${a?(a.s==='in'?(a.late?'晚到':'出席'):offWord(d)+(a.reason?'（'+esc(a.reason)+'）':'')):'未回覆'}</p><div class="g4"><button class="btn pri" data-act="aset" data-v="in" data-m="${esc(id)}" data-d="${d}">出席</button><button class="btn" data-act="aset" data-v="late" data-m="${esc(id)}" data-d="${d}">晚到</button><button class="btn acc" data-act="aset" data-v="leave" data-m="${esc(id)}" data-d="${d}">${offWord(d)}</button><button class="btn" data-act="aset" data-v="clear" data-m="${esc(id)}" data-d="${d}">清除</button></div>`)}
+function lateSheet(d,id){const a=att(d,id),self=id===S.me,m=S.members.find(x=>x.id===id);
+ openSheet(`<h3>${md(d)}（${wdc(d)}）晚到${self?'':'・'+esc(m?m.name:'')}</h3><p class="mute">勾選晚到代表會來，只是比較晚到。</p><p class="lbl">快速選擇</p><div class="chips">${LATES.map(r=>`<button class="chip" data-act="reason" data-t="lt-r" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div><label>大概幾點到／原因（選填）<input id="lt-r" maxlength="60" value="${esc(a&&a.late?a.reason:'')}" placeholder="例：系上實驗課，8:10 到"></label><div class="two">${a&&a.late?`<button class="btn" data-act="unLate" data-v="${d}" data-m="${esc(id)}">取消晚到</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="sendLate" data-v="${d}" data-m="${esc(id)}">確定晚到</button></div>`)}
+function actSheet(id){const x=(id&&S.acts.find(a=>a.id===id))||{};S.atype=x.type||'';const sat=(()=>{let d=today();for(let i=0;i<7&&parse(d).getDay()!==6;i++)d=addD(d,1);return d})();
+ openSheet(`<h3>${id?'編輯活動':'發起活動'}</h3><p class="lbl">類型</p><div class="chips" id="atypes">${ATYPES.map(tp=>`<button class="chip${tp===S.atype?' on':''}" data-act="atype" data-v="${esc(tp)}">${esc(tp)}</button>`).join('')}</div><label>活動名稱<input id="a-t" maxlength="40" value="${esc(x.title||'')}" placeholder="例：練完去吃鹽酥雞"></label><div class="two"><label style="margin:0">日期<input id="a-d" type="date" value="${esc(x.date||sat)}"></label><label style="margin:0">時間（選填）<input id="a-h" type="time" value="${esc(x.time||'')}"></label></div><label>地點（選填）<input id="a-p" maxlength="60" value="${esc(x.place||'')}" placeholder="例：學校桌球館、夜市"></label><label>說明（選填）<textarea id="a-o" rows="3" maxlength="300" placeholder="集合時間、要帶什麼、費用…">${esc(x.note||'')}</textarea></label><div class="two">${id?`<button class="btn" data-act="delAct" data-v="${esc(id)}">刪除活動</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="saveAct" data-v="${esc(id||'')}">${id?'儲存':'發起'}</button></div>`)}
+function postSheet(id){const p=(id&&S.posts.find(x=>x.id===id))||{};
+ openSheet(`<h3>${id?'編輯公告':'發布公告'}</h3><label>標題<input id="p-t" maxlength="60" value="${esc(p.title||'')}" placeholder="例：12/20 期末聚餐，請大家填表"></label><label>內容<textarea id="p-b" rows="7" maxlength="2000" placeholder="要告訴大家的事情…">${esc(p.body||'')}</textarea></label><button class="chk${p.pin?' on':''}" id="p-pin" data-act="pinToggle" role="checkbox" aria-checked="${!!p.pin}"><i aria-hidden="true"></i><span>置頂（一直顯示在最上面，也會出現在今日頁）</span></button><div class="two">${id?`<button class="btn" data-act="delPost" data-v="${esc(id)}">刪除公告</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="savePost" data-v="${esc(id||'')}">${id?'儲存':'發布'}</button></div>`)}
+function roleKeySheet(w){openSheet(`<h3>修改${KEYNAME[w]}</h3><p class="mute">${w==='all'?'改完後，其他管理員要用新密碼重新登入權限。':`改完後，把新密碼告訴${w==='menu'?'教練':w==='roster'?'球經':'隊長、副隊長和幹部'}。`}</p><label>新的${KEYNAME[w]}（至少 4 個字）<input id="rk-in" maxlength="20" autocomplete="off"></label><div class="two"><button class="btn" data-act="closeSheet">取消</button><button class="btn pri" data-act="saveRoleKey" data-v="${w}">儲存</button></div>`)}
 function matchSheet(id){const x=(id&&S.matches.find(m=>m.id===id))||{};const d=x.date||(S.calSel>=today()?S.calSel:today());
  openSheet(`<h3>${id?'編輯比賽':'新增比賽'}</h3><label>比賽名稱<input id="f-n" maxlength="60" value="${esc(x.name||'')}" placeholder="例：全市中學桌球錦標賽"></label><div class="two"><label style="margin:0">日期<input id="f-d" type="date" value="${esc(d)}"></label><label style="margin:0">開始時間<input id="f-t" type="time" value="${esc(x.time||'')}"></label></div><label>地點<input id="f-p" maxlength="80" value="${esc(x.place||'')}" placeholder="例：市立體育館 B1"></label><label>備註<textarea id="f-o" rows="3" maxlength="300" placeholder="集合時間、攜帶物品、出賽名單…">${esc(x.note||'')}</textarea></label><div class="two">${id?`<button class="btn" data-act="delMatch" data-v="${esc(id)}">刪除</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="saveMatch" data-v="${esc(id||'')}">儲存</button></div>`)}
-function memberSheet(id){const m=(id&&S.members.find(x=>x.id===id))||{};const roles=ROLES.concat(m.role&&!ROLES.includes(m.role)?[m.role]:[]);
- openSheet(`<h3>${id?'編輯隊員':'新增隊員'}</h3><label>姓名<input id="m-n" maxlength="30" value="${esc(m.name||'')}"></label><label>學號<input id="m-s" maxlength="20" value="${esc(m.sid||'')}"${id?' readonly':''}></label>${id?'<p class="mute" style="margin:4px 0 0">學號要更改，請刪除後重新新增，或直接改試算表。</p>':''}<div class="two"><label style="margin:0">職位<select id="m-r">${roles.map(r=>`<option${r===(m.role||'隊員')?' selected':''}>${esc(r)}</option>`).join('')}</select></label><label style="margin:0">班級<input id="m-c" maxlength="20" value="${esc(m.cls||'')}"></label></div><p class="mute">隊長、副隊長、教練、幹部、管理者輸入管理密碼後，可以修改菜單、比賽、名單與出席狀態。</p><div class="two">${id?`<button class="btn" data-act="delMember" data-v="${esc(id)}">刪除</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="saveMember" data-v="${esc(id||'')}">儲存</button></div>`)}
+function memberSheet(id){const m=(id&&S.members.find(x=>x.id===id))||{};const roles=ROLES.concat(m.role&&!ROLES.includes(m.role)?[m.role]:[]),ALL=can('all'),canDel=ALL||!kindOf(m.role);
+ openSheet(`<h3>${id?'編輯隊員':'新增隊員'}</h3><label>姓名<input id="m-n" maxlength="30" value="${esc(m.name||'')}"></label><label>學號<input id="m-s" maxlength="20" value="${esc(m.sid||'')}"${id?' readonly':''}></label>${id?'<p class="mute" style="margin:4px 0 0">學號要更改，請刪除後重新新增，或直接改試算表。</p>':''}<div class="two"><label style="margin:0">職位${ALL?`<select id="m-r">${roles.map(r=>`<option${r===(m.role||'隊員')?' selected':''}>${esc(r)}</option>`).join('')}</select>`:`<input id="m-r" value="${esc(m.role||'隊員')}" readonly>`}</label><label style="margin:0">班級<input id="m-c" maxlength="20" value="${esc(m.cls||'')}"></label></div><p class="mute">${ALL?'管理員：所有功能。教練：菜單和佈告欄。球經：名單和佈告欄、不用點名。隊長、副隊長、幹部：佈告欄。':'只有管理員可以修改職位（權限）。'}</p><div class="two">${id&&canDel?`<button class="btn" data-act="delMember" data-v="${esc(id)}">刪除</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="saveMember" data-v="${esc(id||'')}">儲存</button></div>`)}
 function importSheet(){S.imp=null;
  openSheet(`<h3>匯入 Excel 名單</h3><p class="mute">讀取第一個工作表。第一列是標題，需要「學號」「姓名」兩欄；「職位」「班級」可省略，職位空白就當作隊員。格式像這樣：</p><div class="scroll"><table class="fmt"><thead><tr><th>學號</th><th>姓名</th><th>職位</th><th>班級</th></tr></thead><tbody><tr><td>411223078</td><td>王小明</td><td>隊長</td><td>二年三班</td></tr><tr><td>41140A015</td><td>林小華</td><td>隊員</td><td>一年五班</td></tr></tbody></table></div><label class="btn pri wide filebtn">選擇 Excel 檔（.xlsx / .xls / .csv）<input type="file" id="xf" class="vh" accept=".xlsx,.xls,.csv"></label><div id="xprev"></div>`)}
 function loadX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
@@ -426,8 +516,8 @@ async function readXlsx(f){if(!f)return;const box=$('#xprev');box.innerHTML='<p 
  catch(e){box.innerHTML='<p class="err2">無法讀取這個檔案，請確認是 Excel 或 CSV 格式。</p>'}}
 function showPrev(){const{list,bad}=S.imp,box=$('#xprev');if(!box)return;
  if(!list.length){box.innerHTML='<p class="err2">沒有讀到任何隊員，請確認有「學號」「姓名」兩欄。</p>';return}
- const c4={};list.forEach(p=>{const k=codeOf(p.sid);c4[k]=(c4[k]||0)+1});const dup=list.filter(p=>c4[codeOf(p.sid)]>1).length,adm=list.filter(p=>ADMIN.test(p.role)).length;
- box.innerHTML=`<h3 style="margin-top:18px">讀到 <span class="num">${list.length}</span> 位隊員</h3>${bad?`<p class="mute">略過 ${bad} 列（缺姓名，或學號不到四碼）。</p>`:''}${dup?`<p class="mute">有 ${dup} 位的最後四碼重複，登入時會請他們點選自己的名字。</p>`:''}${adm?'':'<p class="err2">名單裡沒有隊長、教練或管理者，匯入後沒有人能管理。請在「職位」欄填上隊長。</p>'}<div class="scroll"><table class="fmt"><thead><tr><th>學號</th><th>姓名</th><th>職位</th><th>班級</th></tr></thead><tbody>${list.slice(0,60).map(p=>`<tr><td>${esc(p.sid)}</td><td>${esc(p.name)}</td><td>${esc(p.role)}</td><td>${esc(p.cls)}</td></tr>`).join('')}</tbody></table></div>${list.length>60?'<p class="mute">只預覽前 60 位。</p>':''}${S.members.length?'<p class="lbl" style="margin-top:12px">匯入方式</p><label class="rad"><input type="radio" name="im" value="merge" checked>合併：新增新隊員、更新既有隊員</label><label class="rad"><input type="radio" name="im" value="replace">取代：以這個檔案為準，刪除檔案裡沒有的人</label>':''}<button class="btn acc wide" style="margin-top:14px" data-act="doImport">確認匯入 ${list.length} 位</button>`}
+ const c4={};list.forEach(p=>{const k=codeOf(p.sid);c4[k]=(c4[k]||0)+1});const dup=list.filter(p=>c4[codeOf(p.sid)]>1).length,adm=list.filter(p=>kindOf(p.role)==='all').length||S.members.length;
+ box.innerHTML=`<h3 style="margin-top:18px">讀到 <span class="num">${list.length}</span> 位隊員</h3>${bad?`<p class="mute">略過 ${bad} 列（缺姓名，或學號不到四碼）。</p>`:''}${dup?`<p class="mute">有 ${dup} 位的最後四碼重複，登入時會請他們點選自己的名字。</p>`:''}${adm?'':'<p class="err2">名單裡沒有管理員，匯入後沒有人能管理。請在「職位」欄至少填一位「管理員」。</p>'}${S.members.length&&!can('all')?'<p class="mute">只有管理員匯入時，「職位」欄才會套用；其他人匯入時，原本的職位會保留，新隊員一律是隊員。</p>':''}<div class="scroll"><table class="fmt"><thead><tr><th>學號</th><th>姓名</th><th>職位</th><th>班級</th></tr></thead><tbody>${list.slice(0,60).map(p=>`<tr><td>${esc(p.sid)}</td><td>${esc(p.name)}</td><td>${esc(p.role)}</td><td>${esc(p.cls)}</td></tr>`).join('')}</tbody></table></div>${list.length>60?'<p class="mute">只預覽前 60 位。</p>':''}${S.members.length?'<p class="lbl" style="margin-top:12px">匯入方式</p><label class="rad"><input type="radio" name="im" value="merge" checked>合併：新增新隊員、更新既有隊員</label><label class="rad"><input type="radio" name="im" value="replace">取代：以這個檔案為準，刪除檔案裡沒有的人</label>':''}<button class="btn acc wide" style="margin-top:14px" data-act="doImport">確認匯入 ${list.length} 位</button>`}
 
 /* ---------- 按鈕動作 ---------- */
 const ACT={
@@ -435,22 +525,43 @@ const ACT={
   if(v==='abc'){S.abc=true;return render()}if(v==='num'){S.abc=false;return render()}
   if(v==='c')S.pin='';else if(v==='b')S.pin=S.pin.slice(0,-1);else if(S.pin.length<4){S.pin+=v;if(/[A-Z]/.test(v))S.abc=false}
   if(S.pin.length===4){const hits=S.members.filter(m=>m.code===S.pin);if(!hits.length){S.err='查無這個四碼，請再試一次或找隊長確認';S.shake=true;S.pin=''}else if(hits.length===1)return ACT.pickMe(hits[0].id);else S.pick=hits.map(x=>x.id)}render()},
- pickMe(v){S.me=v;LS.set('tt_me2',v);S.pin='';S.pick=null;S.err='';S.abc=false;S.tab='today';S.day=null;render(true);scrollTo(0,0);if(roleAdmin()&&!S.admin)keySheet()},
+ pickMe(v){S.me=v;LS.set('tt_me2',v);S.pin='';S.pick=null;S.err='';S.abc=false;S.tab='today';S.day=null;render(true);scrollTo(0,0);if(needKey())keySheet()},
  notMe(){S.pick=null;S.pin='';render()},
- logout(){S.me=null;LS.set('tt_me2',null);S.key=null;S.admin=false;LS.set('tt_key',null);S.editMenu=false;S.tab='today';render(true);load()},
+ logout(){S.me=null;LS.set('tt_me2',null);S.key=null;S.perm={};LS.set('tt_key',null);S.editMenu=false;S.tab='today';render(true);load()},
  keySheet(){keySheet()},
- async sendKey(v,b){const k=$('#k-in').value.trim();if(!k)return;b.disabled=true;try{if(await api('checkKey',k)){S.key=k;LS.set('tt_key',k);closeSheet();toast('已開啟管理功能');await load()}else{$('#k-err').textContent='密碼不對，請再試一次';b.disabled=false}}catch(e){$('#k-err').textContent='連線失敗：'+errMsg(e);b.disabled=false}},
+ async sendKey(v,b){const k=$('#k-in').value.trim();if(!k)return;b.disabled=true;const want=myKind()||'all';try{const p=await api('checkKey',k);if(p&&(p.all||p[want])){S.key=k;LS.set('tt_key',k);closeSheet();toast('已開啟'+(p.all?'管理員':want==='menu'?'教練':want==='roster'?'球經':'幹部')+'權限');await load()}else{$('#k-err').textContent=p&&(p.menu||p.roster||p.board)?'這是其他職位的密碼，請輸入'+KEYNAME[want]:'密碼不對，請再試一次';b.disabled=false}}catch(e){$('#k-err').textContent='連線失敗：'+errMsg(e);b.disabled=false}},
  tab(v){S.editMenu=false;S.editDef=false;S.tab=v;render(true);scrollTo(0,0)},
  dayNav(v){const d=nextPrac(S.day,+v);if(d<addD(today(),-35))return;S.day=d;render()},
  setIn(v){setAtt(v,S.me,'in')},
  askLeave(v){leaveSheet(v,S.me)},
- reason(v){const t=$('#lv-r');if(t){t.value=v;t.focus()}},
+ reason(v,b){const t=$('#'+(b.dataset.t||'lv-r'));if(t){t.value=v;t.focus()}},
  async sendLeave(v,b){const r=$('#lv-r').value.trim();if(!r){toast('請填寫請假原因');return}b.disabled=true;if(await setAtt(v,b.dataset.m,'leave',r.slice(0,100)))closeSheet();else b.disabled=false},
  async clearAtt(v,b){b.disabled=true;if(await setAtt(v,b.dataset.m,null))closeSheet();else b.disabled=false},
  adminSet(v){adminSheet(S.day,v)},
- async aset(v,b){const id=b.dataset.m,d=b.dataset.d;if(v==='leave'&&isReq(d)){leaveSheet(d,id);return}b.disabled=true;if(await setAtt(d,id,v==='in'?'in':v==='leave'?'leave':null))closeSheet();else b.disabled=false},
+ async aset(v,b){const id=b.dataset.m,d=b.dataset.d;if(v==='leave'&&isReq(d)){leaveSheet(d,id);return}b.disabled=true;if(await setAtt(d,id,v==='clear'?null:v))closeSheet();else b.disabled=false},
  setOut(v){setAtt(v,S.me,'leave','')},
- copyIn(){const st=dayStatus(S.day);copy(`${md(S.day)}（${wdc(S.day)}）練習 會出席 ${st.in.length} 人：${st.in.map(([m])=>m.name).join('、')}`)},
+ toggleLate(v){const a=att(v,S.me);if(a&&a.late)setAtt(v,S.me,'in');else lateSheet(v,S.me)},
+ askLate(v){lateSheet(v,S.me)},
+ async sendLate(v,b){b.disabled=true;if(await setAtt(v,b.dataset.m,'late',$('#lt-r').value.trim().slice(0,60)))closeSheet();else b.disabled=false},
+ async unLate(v,b){b.disabled=true;if(await setAtt(v,b.dataset.m,'in'))closeSheet();else b.disabled=false},
+ addAct(){actSheet()},
+ editAct(v){actSheet(v)},
+ atype(v,b){S.atype=S.atype===v?'':v;document.querySelectorAll('#atypes .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===S.atype));const t=$('#a-t');if(t&&!t.value.trim()&&S.atype&&S.atype!=='其他')t.placeholder='例：'+(S.atype==='吃消夜'?'練完去吃消夜':S.atype==='約打球'?'週六下午約打球':S.atype==='聚餐'?'期末聚餐':'一起出去玩')},
+ async saveAct(v,b){const title=$('#a-t').value.trim(),date=$('#a-d').value;if(!title||!/^\d{4}-\d\d-\d\d$/.test(date)){toast('請填寫活動名稱與日期');return}
+  b.disabled=true;if(await call('saveActivity',[S.key||'',S.me,{id:v||'',type:S.atype,title,date,time:$('#a-h').value,place:$('#a-p').value.trim(),note:$('#a-o').value.trim()}],v?'活動已更新':'活動已發起'))closeSheet();else b.disabled=false},
+ async delAct(v,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='確定刪除？';b.classList.add('acc');return}b.disabled=true;if(await call('deleteActivity',[S.key||'',S.me,v],'已刪除活動'))closeSheet();else b.disabled=false},
+ async joinAct(v,b){const x=S.acts.find(a=>a.id===v);if(!x)return;const j=!x.people.includes(S.me);b.disabled=true;await call('joinActivity',[S.key||'',S.me,v,j],j?'已報名參加':'已取消參加')},
+ roleKey(v){roleKeySheet(v)},
+ seg(v){S.seg=v;render();scrollTo(0,0)},
+ gotoBoard(v){S.tab='board';S.seg=v||'post';S.editMenu=false;S.editDef=false;render(true);scrollTo(0,0)},
+ addPost(){postSheet()},
+ editPost(v){postSheet(v)},
+ pinToggle(v,b){b.classList.toggle('on');b.setAttribute('aria-checked',b.classList.contains('on'))},
+ async savePost(v,b){const title=$('#p-t').value.trim();if(!title){toast('請填寫公告標題');return}b.disabled=true;
+  if(await call('savePost',[S.key||'',S.me,{id:v||'',title,body:$('#p-b').value.trim(),pin:$('#p-pin').classList.contains('on')}],v?'公告已更新':'公告已發布'))closeSheet();else b.disabled=false},
+ async delPost(v,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='確定刪除？';b.classList.add('acc');return}b.disabled=true;if(await call('deletePost',[S.key||'',v],'已刪除公告'))closeSheet();else b.disabled=false},
+ async saveRoleKey(v,b){const val=$('#rk-in').value.trim();if(val.length<4){toast('密碼至少要 4 個字');return}b.disabled=true;if(v==='all'){const old=S.key;S.key=val;if(await call('setRoleKey',[old||'',v,val],'密碼已更新')){LS.set('tt_key',val);closeSheet()}else{S.key=old;b.disabled=false}}else if(await call('setRoleKey',[S.key||'',v,val],'密碼已更新'))closeSheet();else b.disabled=false},
+ copyIn(){const st=dayStatus(S.day);copy(`${md(S.day)}（${wdc(S.day)}）練習 會出席 ${st.in.length} 人：${st.in.map(([m,a])=>m.name+(a.late?'（晚到'+(a.reason?'・'+a.reason:'')+'）':'')).join('、')}`)},
  copyNone(){const st=dayStatus(S.day);copy(`${md(S.day)}（${wdc(S.day)}）練習 尚未回覆 ${st.none.length} 人：${st.none.map(([m])=>m.name).join('、')}`)},
  copyLeave(){const st=dayStatus(S.day);copy(`${md(S.day)}（${wdc(S.day)}）練習 ${offWord(S.day)} ${st.leave.length} 人：${NL}${st.leave.map(([m,a])=>m.name+(a.reason?`（${a.reason}）`:'')).join(NL)}`)},
  gotoMenu(v){S.menuDay=v;S.tab='menu';S.editMenu=false;S.editDef=false;render(true);scrollTo(0,0)},
