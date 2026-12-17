@@ -231,6 +231,7 @@ details summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;al
 .pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}
 .post-mini.new{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ball) 55%,transparent)}
 .lnk2{background:none;border:0;color:var(--in);text-decoration:underline;font-size:14px;padding:0 4px;min-height:32px}
+.pushc.off,.pushc.ios{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--in) 45%,transparent)}.pushc.on b{color:var(--in)}.pushc b{display:block}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
 </style>
 
@@ -285,7 +286,7 @@ const TABS=[['today','今日'],['mine','出缺席'],['menu','菜單'],['board','
 const BALL='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#ff7a1a"/><circle cx="9.5" cy="9.5" r="3.5" fill="#fff" opacity=".35"/></svg>';
 const ART=`<svg class="tableart" viewBox="0 0 300 175" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d71b8"/><stop offset="1" stop-color="#1b4f86"/></linearGradient><radialGradient id="bgr" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffd8b4"/><stop offset=".45" stop-color="#ff7a1a"/><stop offset="1" stop-color="#cf5000"/></radialGradient></defs> <ellipse cx="150" cy="158" rx="132" ry="9" fill="#000" opacity=".28"/> <rect x="20" y="34" width="260" height="112" rx="6" fill="url(#tg)" stroke="#fff" stroke-width="4"/> <path d="M22 37h256" stroke="#fff" stroke-opacity=".25" stroke-width="2"/> <line x1="22" y1="90" x2="278" y2="90" stroke="#fff" stroke-width="2"/> <rect x="146" y="22" width="8" height="136" rx="2" fill="#e8eef5"/><path d="M150 24v132" stroke="#8aa0b8" stroke-dasharray="2 3"/> <g transform="rotate(-28 52 72)"><rect x="47" y="86" width="10" height="34" rx="4" fill="#c58b4e"/><circle cx="52" cy="70" r="23" fill="#d23b3b"/><circle cx="45" cy="63" r="8" fill="#fff" opacity=".18"/></g> <g transform="rotate(26 250 108)"><rect x="245" y="122" width="10" height="34" rx="4" fill="#c58b4e"/><circle cx="250" cy="106" r="23" fill="#1d1d22"/><circle cx="243" cy="99" r="8" fill="#fff" opacity=".12"/></g> <path d="M76 58Q140 2 200 48" fill="none" stroke="#fff" stroke-opacity=".55" stroke-dasharray="3 7" stroke-width="2"/> <circle class="ballb" cx="208" cy="54" r="9" fill="url(#bgr)"/></svg>`;
 
-const S={members:[],att:{},menus:{},matches:[],acts:[],posts:[],seg:'post',seen:LS.get('tt_seen')||'',loaded:false,perm:{},keys:null,atype:'',key:LS.get('tt_key'),me:LS.get('tt_me2'),tab:'today',day:null,menuDay:null,calM:null,calSel:null,editMenu:false,editDef:false,defMenu:null,draft:null,pin:'',abc:false,err:'',pick:null,shake:false,q:'',conn:'',imp:null};
+const S={members:[],att:{},menus:{},matches:[],acts:[],posts:[],seg:'post',push:{},pushInfo:null,seen:LS.get('tt_seen')||'',loaded:false,perm:{},keys:null,atype:'',key:LS.get('tt_key'),me:LS.get('tt_me2'),tab:'today',day:null,menuDay:null,calM:null,calSel:null,editMenu:false,editDef:false,defMenu:null,draft:null,pin:'',abc:false,err:'',pick:null,shake:false,q:'',conn:'',imp:null};
 const ROOT=$('#root');
 let busy=0;
 
@@ -329,6 +330,7 @@ function apply(d){
  S.matches=(d.matches||[]).slice().sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
  S.acts=(d.acts||[]).slice().sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
  S.perm=d.perm||{all:!!d.admin};S.keys=d.keys||null;
+ S.push=d.push||{};S.pushInfo=d.pushInfo||null;if(S.push.appId)initPush(S.push.appId);
  S.posts=(d.posts||[]).slice().sort((a,b)=>(b.pin-a.pin)||String(b.at).localeCompare(String(a.at)));
  if(S.tab==='board'&&S.seg==='post')markSeen();
  if(S.key&&!S.perm.all&&!S.perm.menu&&!S.perm.roster&&!S.perm.board){S.key=null;LS.set('tt_key',null)}
@@ -341,6 +343,37 @@ async function call(fn,args,ok){
  try{apply(await api(fn,...args));if(ok)toast(ok);return true}
  catch(e){const m=errMsg(e);if(m.includes('KEY:')){S.key=null;S.perm={};LS.set('tt_key',null);render(true);toast('密碼不正確或已被更改，請重新輸入')}else toast('沒有存成功：'+m);return false}
  finally{busy--;showBusy()}
+}
+
+/* ---------- 手機推播（OneSignal） ---------- */
+let OS=null;
+const inFrame=()=>{try{return window.top!==window}catch(e){return true}};
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const pushOK=()=>!inFrame()&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function initPush(appId){
+ if(OS!==null||!pushOK())return;OS=false;
+ window.OneSignalDeferred=window.OneSignalDeferred||[];
+ const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
+ OneSignalDeferred.push(async o=>{try{const base=location.pathname.replace(/[^/]*$/,'');await o.init({appId,serviceWorkerPath:base.slice(1)+'sw.js',serviceWorkerParam:{scope:base},allowLocalhostAsSecureOrigin:true});OS=o;if(S.me)await o.login(S.me);try{o.Notifications.addEventListener('permissionChange',()=>render());o.User.PushSubscription.addEventListener('change',()=>render())}catch(e){}render()}catch(e){OS=false;console.warn('push init',e)}});
+}
+function pushState(){
+ if(inFrame())return 'frame';
+ if(!pushOK())return isIOS()&&!standalone()?'ios':'no';
+ if(!S.push.appId)return 'notset';
+ if(!OS)return 'loading';
+ if(typeof Notification!=='undefined'&&Notification.permission==='denied')return 'denied';
+ let on=false;try{on=OS.Notifications.permission&&OS.User.PushSubscription.optedIn}catch(e){}
+ return on?'on':'off';
+}
+function pushCard(full){
+ const st=pushState();
+ if(st==='frame'||st==='notset'||st==='loading'&&!full)return '';
+ if(!full&&st!=='off')return '';
+ if(!full&&LS.get('tt_pushlater')===today())return '';
+ const T={on:['提醒通知已開啟','每天 18:00 如果你還沒回覆當天的練習，手機會收到通知。'],off:['開啟 18:00 提醒','還沒回覆當天練習的話，每天 18:00 會傳通知到你的手機。'],ios:['iPhone 要先加入主畫面','用 Safari 打開 App →「分享」→「加入主畫面」，再從主畫面的圖示打開，才能開啟提醒通知（需要 iOS 16.4 以上）。'],denied:['通知被封鎖了','請到手機的「設定」→「通知」找到桌球校隊（或瀏覽器的網站設定）把通知打開，再回來按一次。'],no:['這個瀏覽器不支援通知','Android 請用 Chrome 打開；iPhone 請用 Safari 加入主畫面後從圖示打開。'],loading:['提醒通知','正在準備通知功能…']}[st];
+ const btn=st==='off'?`<div class="two"><button class="btn pri" data-act="pushOn">開啟通知</button>${full?'':'<button class="btn" data-act="pushLater">今天先不要</button>'}</div>`:st==='on'?'<button class="lnk2" data-act="pushOff" style="margin-top:6px;padding:0">關閉通知</button>':st==='denied'?'<button class="btn sm" data-act="pushOn" style="margin-top:8px">我已經打開了，再試一次</button>':'';
+ return `<div class="card pushc ${st}"><small>${st==='on'?'通知':'手機通知'}</small><b>${T[0]}</b><p class="mute" style="margin:4px 0 0">${T[1]}</p>${btn}</div>`;
 }
 
 function render(force){
@@ -389,6 +422,7 @@ function vToday(){
   const lateBox=a&&a.s==='in'&&!locked?`<button class="chk${a.late?' on':''}" data-act="toggleLate" data-v="${d}" role="checkbox" aria-checked="${!!a.late}"><i aria-hidden="true"></i><span>會晚到${a.late&&a.reason?'：'+esc(a.reason):''}</span></button>`:'';
   h+=`<div class="card me"><small>我的回覆${req?'':'（自由練習，不記缺席）'}</small><b>${a?(a.s==='in'?(a.late?'會出席・晚到':'會出席'):req?'已請假':'這次不來'):'尚未回覆'}</b>${a&&a.s==='leave'&&a.reason?`<span class="mute">${esc(a.reason)}</span>`:''}${locked?'<p class="mute">這次練習已結束，無法更改。</p>':`<div class="two"><button class="btn${a&&a.s==='in'?' pri':''}" data-act="setIn" data-v="${d}">會出席</button>${second}</div>${lateBox}`}</div>`;
  }
+ if(!noAtt(mm0))h+=pushCard(false);
  const mm=menuOf(d);
  if(mm){const tl=timeline(mm);h+=`<div class="card"><div class="mhead"><div><small>練習菜單${mm.def?'（預設）':''}</small><b>${toMin(mm.start)!=null?hm(toMin(mm.start))+' 開始・':''}${tl.length} 項</b></div><button class="btn sm" data-act="gotoMenu" data-v="${d}">看完整菜單</button></div><ol class="mini">${tl.slice(0,4).map(i=>`<li><span>${esc(i.t)}</span><span class="num">${esc(i.lab)}</span></li>`).join('')}${tl.length>4?`<li class="mute">還有 ${tl.length-4} 項…</li>`:''}</ol></div>`}
  else h+=`<div class="card"><div class="mhead"><div><small>練習菜單</small><b>尚未公布</b></div>${can('menu')?`<button class="btn sm" data-act="gotoMenu" data-v="${d}">去安排</button>`:''}</div></div>`;
@@ -404,7 +438,7 @@ function vMine(){
  const t=today(),m0=me();
  if(noAtt(m0))return `<div class="sec"><h2>我的出缺席</h2><div class="empty">${isHid(m0)?'你':`你的職位是「${esc(m0.role)}」，`}不用回覆出缺席，也不會列入出缺席統計。</div></div>`;
  let d=isPrac(t)?t:nextPrac(t);const days=[];for(let i=0;i<10;i++){days.push(d);d=nextPrac(d)}
- const r=recent(S.me);let lastWk='',h='<div class="sec"><h2>我的出缺席</h2><p class="mute">週一到週三是必到練習，不能來要請假；週四、週五是自由練習，不記缺席，但回覆一下讓大家知道誰會來。會來但比較晚，就按「晚到」。</p><ul class="mlist">';
+ const r=recent(S.me);let lastWk='',h='<div class="sec">'+pushCard(true)+'<h2>我的出缺席</h2><p class="mute">週一到週三是必到練習，不能來要請假；週四、週五是自由練習，不記缺席，但回覆一下讓大家知道誰會來。會來但比較晚，就按「晚到」。</p><ul class="mlist">';
  days.forEach(x=>{const dd=parse(x);const mon=addD(x,-((dd.getDay()+6)%7));if(mon!==lastWk){lastWk=mon;const k=Math.round(daysTo(mon)/7);h+=`<li class="wkh">${k<=0?'本週':k===1?'下週':md(mon)+' 那週'}</li>`}
   const req=isReq(x),a=att(x,S.me),cls=a?(a.s==='in'?'in':'lv'):'nr';
   h+=`<li class="mrow"><div class="dt"><span class="num">${md(x)}</span><small>${wd(x)}${x===t?'・今天':''}</small></div><div class="st ${cls}">${a?(a.s==='in'?(a.late?'出席・晚到':'出席'):offWord(x)):'未回覆'}${req?'':'<span class="tag">自由</span>'}${a&&a.reason?`<small>${esc(a.reason)}</small>`:''}</div><div class="acts"><button class="btn sm${a&&a.s==='in'&&!a.late?' pri':''}" data-act="setIn" data-v="${x}">出席</button><button class="btn sm${a&&a.late?' pri':''}" data-act="askLate" data-v="${x}">晚到</button>${req?`<button class="btn sm${a&&a.s==='leave'?' acc':''}" data-act="askLeave" data-v="${x}">請假</button>`:`<button class="btn sm${a&&a.s==='leave'?' acc':''}" data-act="setOut" data-v="${x}">不來</button>`}</div></li>`});
@@ -476,6 +510,7 @@ function vTeam(){
  h+=`<ul class="roster">${list.map(m=>{const r=R&&!noAtt(m)?recent(m.id):null;return `<li data-n="${esc((m.name||'')+' '+(m.cls||''))}"${R?` data-act="editMember" data-v="${esc(m.id)}" role="button" tabindex="0"`:''}><div><b>${esc(m.name)}</b><small>${esc(m.cls||'')}${R&&m.sid?(m.cls?'・':'')+'學號 '+esc(m.sid):''}${noAtt(m)?((m.cls||(R&&m.sid))?'・':'')+(isHid(m)?'不用點名・其他人看不到':'不用點名'):''}</small></div>${m.role&&m.role!=='隊員'?`<span class="role${kindOf(m.role)?' k':''}">${esc(m.role)}</span>`:''}${r?`<span class="stat"><span class="num">${r.lv}</span> 假・<span class="num">${r.nr}</span> 未回${r.lt?`・<span class="num">${r.lt}</span> 晚`:''}</span>`:''}</li>`}).join('')}</ul>`;
  if(R)h+=`<p class="mute">右側是近四週必到練習（週一至三）的請假、未回覆與晚到次數。點隊員可以修改資料${ALL?'與職位':''}。</p>`;
  if(ALL){const K=S.keys||{};h+=`<div class="card" style="margin-top:16px"><small>權限設定（只有管理員看得到）</small><p class="mute" style="margin:4px 0 10px">點隊員就能改職位。各職位登入後，要再輸入自己職位的密碼才有權限：</p><ul class="perm"><li><b>管理員</b><span>所有功能、改職位與密碼</span><button class="btn sm" data-act="roleKey" data-v="all">改密碼</button></li><li><b>教練</b><span>只能編輯菜單・密碼 <code>${esc(K.menu||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="menu">改密碼</button></li><li><b>球經</b><span>只能管理名單・不用點名・密碼 <code>${esc(K.roster||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="roster">改密碼</button></li><li><b>隊長、幹部</b><span>只能管佈告欄・密碼 <code>${esc(K.board||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="board">改密碼</button></li><li><b>隊員</b><span>回覆出缺席、發起和參加活動</span></li><li><b>隱藏</b><span>跟隊員一樣，但不用點名，名單和活動參加者裡其他人都看不到</span></li></ul><p class="mute" style="margin:8px 0 0">佈告欄：隊長、副隊長、幹部、教練、球經、管理員都能發布、修改、刪除。比賽行程和替別人改出缺席，目前只有管理員可以。</p></div>`}
+ if(ALL){const P=S.pushInfo||{};h+=`<div class="card" style="margin-top:16px"><small>18:00 未回覆提醒（只有管理員看得到）</small><ul class="perm"><li><b>OneSignal</b><span>${P.ready?'已設定':'還沒設定：請在試算表「設定」填 OneSignal App ID 和 API Key'}</span></li><li><b>每日 18:00</b><span>${P.trigger?'已開啟（每天 17:45～18:15 之間）':'還沒開啟：請在 Apps Script 執行 setupReminder'}</span></li><li><b>上次提醒</b><span>${esc(P.last||'還沒有紀錄')}</span></li></ul><div class="two"><button class="btn" data-act="testPush">傳測試通知給我</button><button class="btn" data-act="remindNow">立刻提醒今天未回覆的人</button></div></div>`}
  h+=`<div class="card" style="margin-top:16px"><small>關於登入</small><p class="mute" style="margin:4px 0 0">學號最後四碼只是用來辨識身分，不是密碼。管理員、教練、球經、隊長和幹部，另外需要自己職位的密碼才能使用管理功能。</p></div></div>`;
  return h;
 }
@@ -529,9 +564,9 @@ const ACT={
   if(v==='abc'){S.abc=true;return render()}if(v==='num'){S.abc=false;return render()}
   if(v==='c')S.pin='';else if(v==='b')S.pin=S.pin.slice(0,-1);else if(S.pin.length<4){S.pin+=v;if(/[A-Z]/.test(v))S.abc=false}
   if(S.pin.length===4){const hits=S.members.filter(m=>m.code===S.pin);if(!hits.length){S.err='查無這個四碼，請再試一次或找隊長確認';S.shake=true;S.pin=''}else if(hits.length===1)return ACT.pickMe(hits[0].id);else S.pick=hits.map(x=>x.id)}render()},
- pickMe(v){S.me=v;LS.set('tt_me2',v);S.pin='';S.pick=null;S.err='';S.abc=false;S.tab='today';S.day=null;render(true);scrollTo(0,0);if(needKey())keySheet()},
+ pickMe(v){S.me=v;LS.set('tt_me2',v);if(OS)OS.login(v).catch(()=>{});S.pin='';S.pick=null;S.err='';S.abc=false;S.tab='today';S.day=null;render(true);scrollTo(0,0);if(needKey())keySheet()},
  notMe(){S.pick=null;S.pin='';render()},
- logout(){S.me=null;LS.set('tt_me2',null);S.key=null;S.perm={};LS.set('tt_key',null);S.editMenu=false;S.tab='today';render(true);load()},
+ logout(){if(OS)OS.logout().catch(()=>{});S.me=null;LS.set('tt_me2',null);S.key=null;S.perm={};LS.set('tt_key',null);S.editMenu=false;S.tab='today';render(true);load()},
  keySheet(){keySheet()},
  async sendKey(v,b){const k=$('#k-in').value.trim();if(!k)return;b.disabled=true;const want=myKind()||'all';try{const p=await api('checkKey',k);if(p&&(p.all||p[want])){S.key=k;LS.set('tt_key',k);closeSheet();toast('已開啟'+(p.all?'管理員':want==='menu'?'教練':want==='roster'?'球經':'幹部')+'權限');await load()}else{$('#k-err').textContent=p&&(p.menu||p.roster||p.board)?'這是其他職位的密碼，請輸入'+KEYNAME[want]:'密碼不對，請再試一次';b.disabled=false}}catch(e){$('#k-err').textContent='連線失敗：'+errMsg(e);b.disabled=false}},
  tab(v){S.editMenu=false;S.editDef=false;S.tab=v;render(true);scrollTo(0,0)},
@@ -556,6 +591,11 @@ const ACT={
  async delAct(v,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='確定刪除？';b.classList.add('acc');return}b.disabled=true;if(await call('deleteActivity',[S.key||'',S.me,v],'已刪除活動'))closeSheet();else b.disabled=false},
  async joinAct(v,b){const x=S.acts.find(a=>a.id===v);if(!x)return;const j=!x.people.includes(S.me);b.disabled=true;await call('joinActivity',[S.key||'',S.me,v,j],j?'已報名參加':'已取消參加')},
  roleKey(v){roleKeySheet(v)},
+ async pushOn(v,b){if(!OS){toast('通知功能還在準備中，請稍等幾秒再試');return}b.disabled=true;try{await OS.Notifications.requestPermission();if(OS.Notifications.permission){if(!OS.User.PushSubscription.optedIn)await OS.User.PushSubscription.optIn();await OS.login(S.me);toast('已開啟提醒通知')}else toast('沒有允許通知')}catch(e){toast('開啟失敗：'+errMsg(e))}render()},
+ async pushOff(v,b){if(!OS)return;b.disabled=true;try{await OS.User.PushSubscription.optOut();toast('已關閉提醒通知')}catch(e){toast('關閉失敗')}render()},
+ pushLater(){LS.set('tt_pushlater',today());render()},
+ async testPush(v,b){b.disabled=true;try{toast(await api('testPush',S.key||'',S.me))}catch(e){toast('失敗：'+errMsg(e))}b.disabled=false},
+ async remindNow(v,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='確定現在傳？';b.classList.add('acc');return}b.disabled=true;try{toast(await api('remindNow',S.key||''));await load()}catch(e){toast('失敗：'+errMsg(e));b.disabled=false}},
  seg(v){S.seg=v;render();scrollTo(0,0)},
  gotoBoard(v){S.tab='board';S.seg=v||'post';S.editMenu=false;S.editDef=false;render(true);scrollTo(0,0)},
  addPost(){postSheet()},
