@@ -340,13 +340,13 @@ function load(){return api('getData',S.key||'').then(apply).catch(e=>{S.conn=S.l
 function showBusy(){$('#busy').classList.toggle('hide',!busy)}
 async function call(fn,args,ok){
  busy++;showBusy();
- try{apply(await api(fn,...args));if(ok)toast(ok);return true}
+ try{const d=await api(fn,...args);apply(d);const n=d&&d.notice;if(ok||n)toast((ok||'')+(ok&&n?'，':'')+(n||''));return true}
  catch(e){const m=errMsg(e);if(m.includes('KEY:')){S.key=null;S.perm={};LS.set('tt_key',null);render(true);toast('密碼不正確或已被更改，請重新輸入')}else toast('沒有存成功：'+m);return false}
  finally{busy--;showBusy()}
 }
 
 /* ---------- 手機推播（OneSignal） ---------- */
-let OS=null;
+let OS=null,pushErr='';
 const inFrame=()=>{try{return window.top!==window}catch(e){return true}};
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
@@ -354,14 +354,15 @@ const pushOK=()=>!inFrame()&&'serviceWorker' in navigator&&'PushManager' in wind
 function initPush(appId){
  if(OS!==null||!pushOK())return;OS=false;
  window.OneSignalDeferred=window.OneSignalDeferred||[];
- const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
- OneSignalDeferred.push(async o=>{try{const base=location.pathname.replace(/[^/]*$/,'');await o.init({appId,serviceWorkerPath:base.slice(1)+'sw.js',serviceWorkerParam:{scope:base},allowLocalhostAsSecureOrigin:true});OS=o;if(S.me)await o.login(S.me);try{o.Notifications.addEventListener('permissionChange',()=>render());o.User.PushSubscription.addEventListener('change',()=>render())}catch(e){}render()}catch(e){OS=false;console.warn('push init',e)}});
+ const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;sc.onerror=()=>{pushErr='載不到 OneSignal 的程式（可能被廣告封鎖、省流量模式或網路擋住）';render()};document.head.appendChild(sc);
+ setTimeout(()=>{if(!OS&&!pushErr){pushErr='OneSignal 超過 20 秒沒有回應';render()}},20000);
+ OneSignalDeferred.push(async o=>{try{const base=location.pathname.replace(/[^/]*$/,'');await o.init({appId,serviceWorkerPath:base.slice(1)+'sw.js',serviceWorkerParam:{scope:base},allowLocalhostAsSecureOrigin:true});OS=o;if(S.me)await o.login(S.me);try{o.Notifications.addEventListener('permissionChange',()=>render());o.User.PushSubscription.addEventListener('change',()=>render())}catch(e){}pushErr='';render()}catch(e){OS=false;pushErr=errMsg(e)||'未知錯誤';console.warn('push init',e);render()}});
 }
 function pushState(){
  if(inFrame())return 'frame';
  if(!pushOK())return isIOS()&&!standalone()?'ios':'no';
  if(!S.push.appId)return 'notset';
- if(!OS)return 'loading';
+ if(!OS)return pushErr?'error':'loading';
  if(typeof Notification!=='undefined'&&Notification.permission==='denied')return 'denied';
  let on=false;try{on=OS.Notifications.permission&&OS.User.PushSubscription.optedIn}catch(e){}
  return on?'on':'off';
@@ -371,9 +372,9 @@ function pushCard(full){
  if(st==='frame'||st==='notset'||st==='loading'&&!full)return '';
  if(!full&&st!=='off')return '';
  if(!full&&LS.get('tt_pushlater')===today())return '';
- const T={on:['提醒通知已開啟','每天 18:00 如果你還沒回覆當天的練習，手機會收到通知。'],off:['開啟 18:00 提醒','還沒回覆當天練習的話，每天 18:00 會傳通知到你的手機。'],ios:['iPhone 要先加入主畫面','用 Safari 打開 App →「分享」→「加入主畫面」，再從主畫面的圖示打開，才能開啟提醒通知（需要 iOS 16.4 以上）。'],denied:['通知被封鎖了','請到手機的「設定」→「通知」找到桌球校隊（或瀏覽器的網站設定）把通知打開，再回來按一次。'],no:['這個瀏覽器不支援通知','Android 請用 Chrome 打開；iPhone 請用 Safari 加入主畫面後從圖示打開。'],loading:['提醒通知','正在準備通知功能…']}[st];
- const btn=st==='off'?`<div class="two"><button class="btn pri" data-act="pushOn">開啟通知</button>${full?'':'<button class="btn" data-act="pushLater">今天先不要</button>'}</div>`:st==='on'?'<button class="lnk2" data-act="pushOff" style="margin-top:6px;padding:0">關閉通知</button>':st==='denied'?'<button class="btn sm" data-act="pushOn" style="margin-top:8px">我已經打開了，再試一次</button>':'';
- return `<div class="card pushc ${st}"><small>${st==='on'?'通知':'手機通知'}</small><b>${T[0]}</b><p class="mute" style="margin:4px 0 0">${T[1]}</p>${btn}</div>`;
+ const T={on:['提醒通知已開啟','每天 18:00 如果你還沒回覆當天的練習，手機會收到通知。'],off:['開啟 18:00 提醒','還沒回覆當天練習的話，每天 18:00 會傳通知到你的手機。'],ios:['iPhone 要先加入主畫面','用 Safari 打開 App →「分享」→「加入主畫面」，再從主畫面的圖示打開，才能開啟提醒通知（需要 iOS 16.4 以上）。'],denied:['通知被封鎖了','請到手機的「設定」→「通知」找到桌球校隊（或瀏覽器的網站設定）把通知打開，再回來按一次。'],no:['這個瀏覽器不支援通知','Android 請用 Chrome 打開；iPhone 請用 Safari 加入主畫面後從圖示打開。'],loading:['提醒通知','正在準備通知功能…'],error:['通知功能沒有啟動成功','原因：'+pushErr]}[st];
+ const btn=st==='error'?'<button class="btn sm" data-act="pushRetry" style="margin-top:8px">重新整理再試一次</button>':st==='off'?`<div class="two"><button class="btn pri" data-act="pushOn">開啟通知</button>${full?'':'<button class="btn" data-act="pushLater">今天先不要</button>'}</div>`:st==='on'?'<button class="lnk2" data-act="pushOff" style="margin-top:6px;padding:0">關閉通知</button>':st==='denied'?'<button class="btn sm" data-act="pushOn" style="margin-top:8px">我已經打開了，再試一次</button>':'';
+ return `<div class="card pushc ${st}"><small>${st==='on'?'通知':'手機通知'}</small><b>${T[0]}</b><p class="mute" style="margin:4px 0 0;overflow-wrap:anywhere">${esc(T[1])}</p>${btn}</div>`;
 }
 
 function render(force){
@@ -510,7 +511,7 @@ function vTeam(){
  h+=`<ul class="roster">${list.map(m=>{const r=R&&!noAtt(m)?recent(m.id):null;return `<li data-n="${esc((m.name||'')+' '+(m.cls||''))}"${R?` data-act="editMember" data-v="${esc(m.id)}" role="button" tabindex="0"`:''}><div><b>${esc(m.name)}</b><small>${esc(m.cls||'')}${R&&m.sid?(m.cls?'・':'')+'學號 '+esc(m.sid):''}${noAtt(m)?((m.cls||(R&&m.sid))?'・':'')+(isHid(m)?'不用點名・其他人看不到':'不用點名'):''}</small></div>${m.role&&m.role!=='隊員'?`<span class="role${kindOf(m.role)?' k':''}">${esc(m.role)}</span>`:''}${r?`<span class="stat"><span class="num">${r.lv}</span> 假・<span class="num">${r.nr}</span> 未回${r.lt?`・<span class="num">${r.lt}</span> 晚`:''}</span>`:''}</li>`}).join('')}</ul>`;
  if(R)h+=`<p class="mute">右側是近四週必到練習（週一至三）的請假、未回覆與晚到次數。點隊員可以修改資料${ALL?'與職位':''}。</p>`;
  if(ALL){const K=S.keys||{};h+=`<div class="card" style="margin-top:16px"><small>權限設定（只有管理員看得到）</small><p class="mute" style="margin:4px 0 10px">點隊員就能改職位。各職位登入後，要再輸入自己職位的密碼才有權限：</p><ul class="perm"><li><b>管理員</b><span>所有功能、改職位與密碼</span><button class="btn sm" data-act="roleKey" data-v="all">改密碼</button></li><li><b>教練</b><span>只能編輯菜單・密碼 <code>${esc(K.menu||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="menu">改密碼</button></li><li><b>球經</b><span>只能管理名單・不用點名・密碼 <code>${esc(K.roster||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="roster">改密碼</button></li><li><b>隊長、幹部</b><span>只能管佈告欄・密碼 <code>${esc(K.board||'')}</code></span><button class="btn sm" data-act="roleKey" data-v="board">改密碼</button></li><li><b>隊員</b><span>回覆出缺席、發起和參加活動</span></li><li><b>隱藏</b><span>跟隊員一樣，但不用點名，名單和活動參加者裡其他人都看不到</span></li></ul><p class="mute" style="margin:8px 0 0">佈告欄：隊長、副隊長、幹部、教練、球經、管理員都能發布、修改、刪除。比賽行程和替別人改出缺席，目前只有管理員可以。</p></div>`}
- if(ALL){const P=S.pushInfo||{};h+=`<div class="card" style="margin-top:16px"><small>18:00 未回覆提醒（只有管理員看得到）</small><ul class="perm"><li><b>OneSignal</b><span>${P.ready?'已設定':'還沒設定：請在試算表「設定」填 OneSignal App ID 和 API Key'}</span></li><li><b>每日 18:00</b><span>${P.trigger?'已開啟（每天 17:45～18:15 之間）':'還沒開啟：請在 Apps Script 執行 setupReminder'}</span></li><li><b>上次提醒</b><span>${esc(P.last||'還沒有紀錄')}</span></li></ul><div class="two"><button class="btn" data-act="testPush">傳測試通知給我</button><button class="btn" data-act="remindNow">立刻提醒今天未回覆的人</button></div></div>`}
+ if(ALL){const P=S.pushInfo||{};h+=`<div class="card" style="margin-top:16px"><small>18:00 未回覆提醒（只有管理員看得到）</small><ul class="perm"><li><b>OneSignal</b><span>${P.ready?'已設定':'還沒設定：請在試算表「設定」填 OneSignal App ID 和 API Key'}</span></li><li><b>每日 18:00</b><span>${P.trigger?'已開啟（每天 17:45～18:15 之間）':'還沒開啟：請在 Apps Script 執行 setupReminder'}</span></li><li><b>上次提醒</b><span>${esc(P.last||'還沒有紀錄')}</span></li><li><b>這支手機</b><span>${esc({on:'已開啟通知',off:'還沒開啟通知',ios:'iPhone 需從主畫面打開',denied:'通知被封鎖',no:'瀏覽器不支援',loading:'準備中…',error:'啟動失敗：'+pushErr,frame:'預覽頁面無法使用通知',notset:'還沒設定 OneSignal App ID'}[pushState()]||'')}</span></li></ul><div class="two"><button class="btn" data-act="testPush">傳測試通知給我</button><button class="btn" data-act="remindNow">立刻提醒今天未回覆的人</button></div></div>`}
  h+=`<div class="card" style="margin-top:16px"><small>關於登入</small><p class="mute" style="margin:4px 0 0">學號最後四碼只是用來辨識身分，不是密碼。管理員、教練、球經、隊長和幹部，另外需要自己職位的密碼才能使用管理功能。</p></div></div>`;
  return h;
 }
@@ -534,7 +535,7 @@ function lateSheet(d,id){const a=att(d,id),self=id===S.me,m=S.members.find(x=>x.
 function actSheet(id){const x=(id&&S.acts.find(a=>a.id===id))||{};S.atype=x.type||'';const sat=(()=>{let d=today();for(let i=0;i<7&&parse(d).getDay()!==6;i++)d=addD(d,1);return d})();
  openSheet(`<h3>${id?'編輯活動':'發起活動'}</h3><p class="lbl">類型</p><div class="chips" id="atypes">${ATYPES.map(tp=>`<button class="chip${tp===S.atype?' on':''}" data-act="atype" data-v="${esc(tp)}">${esc(tp)}</button>`).join('')}</div><label>活動名稱<input id="a-t" maxlength="40" value="${esc(x.title||'')}" placeholder="例：練完去吃鹽酥雞"></label><div class="two"><label style="margin:0">日期<input id="a-d" type="date" value="${esc(x.date||sat)}"></label><label style="margin:0">時間（選填）<input id="a-h" type="time" value="${esc(x.time||'')}"></label></div><label>地點（選填）<input id="a-p" maxlength="60" value="${esc(x.place||'')}" placeholder="例：學校桌球館、夜市"></label><label>說明（選填）<textarea id="a-o" rows="3" maxlength="300" placeholder="集合時間、要帶什麼、費用…">${esc(x.note||'')}</textarea></label><div class="two">${id?`<button class="btn" data-act="delAct" data-v="${esc(id)}">刪除活動</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="saveAct" data-v="${esc(id||'')}">${id?'儲存':'發起'}</button></div>`)}
 function postSheet(id){const p=(id&&S.posts.find(x=>x.id===id))||{};
- openSheet(`<h3>${id?'編輯公告':'發布公告'}</h3><label>標題<input id="p-t" maxlength="60" value="${esc(p.title||'')}" placeholder="例：12/20 期末聚餐，請大家填表"></label><label>內容<textarea id="p-b" rows="7" maxlength="2000" placeholder="要告訴大家的事情…">${esc(p.body||'')}</textarea></label><button class="chk${p.pin?' on':''}" id="p-pin" data-act="pinToggle" role="checkbox" aria-checked="${!!p.pin}"><i aria-hidden="true"></i><span>置頂（一直顯示在最上面，也會出現在今日頁）</span></button><div class="two">${id?`<button class="btn" data-act="delPost" data-v="${esc(id)}">刪除公告</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="savePost" data-v="${esc(id||'')}">${id?'儲存':'發布'}</button></div>`)}
+ openSheet(`<h3>${id?'編輯公告':'發布公告'}</h3><label>標題<input id="p-t" maxlength="60" value="${esc(p.title||'')}" placeholder="例：12/20 期末聚餐，請大家填表"></label><label>內容<textarea id="p-b" rows="7" maxlength="2000" placeholder="要告訴大家的事情…">${esc(p.body||'')}</textarea></label><button class="chk${p.pin?' on':''}" id="p-pin" data-act="pinToggle" role="checkbox" aria-checked="${!!p.pin}"><i aria-hidden="true"></i><span>置頂（一直顯示在最上面，也會出現在今日頁）</span></button><button class="chk${id?'':' on'}" id="p-ntf" data-act="pinToggle" role="checkbox" aria-checked="${!id}"><i aria-hidden="true"></i><span>${id?'推播通知大家這則公告有更新':'同時推播通知給所有人'}</span></button><div class="two">${id?`<button class="btn" data-act="delPost" data-v="${esc(id)}">刪除公告</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="savePost" data-v="${esc(id||'')}">${id?'儲存':'發布'}</button></div>`)}
 function roleKeySheet(w){openSheet(`<h3>修改${KEYNAME[w]}</h3><p class="mute">${w==='all'?'改完後，其他管理員要用新密碼重新登入權限。':`改完後，把新密碼告訴${w==='menu'?'教練':w==='roster'?'球經':'隊長、副隊長和幹部'}。`}</p><label>新的${KEYNAME[w]}（至少 4 個字）<input id="rk-in" maxlength="20" autocomplete="off"></label><div class="two"><button class="btn" data-act="closeSheet">取消</button><button class="btn pri" data-act="saveRoleKey" data-v="${w}">儲存</button></div>`)}
 function matchSheet(id){const x=(id&&S.matches.find(m=>m.id===id))||{};const d=x.date||(S.calSel>=today()?S.calSel:today());
  openSheet(`<h3>${id?'編輯比賽':'新增比賽'}</h3><label>比賽名稱<input id="f-n" maxlength="60" value="${esc(x.name||'')}" placeholder="例：全市中學桌球錦標賽"></label><div class="two"><label style="margin:0">日期<input id="f-d" type="date" value="${esc(d)}"></label><label style="margin:0">開始時間<input id="f-t" type="time" value="${esc(x.time||'')}"></label></div><label>地點<input id="f-p" maxlength="80" value="${esc(x.place||'')}" placeholder="例：市立體育館 B1"></label><label>備註<textarea id="f-o" rows="3" maxlength="300" placeholder="集合時間、攜帶物品、出賽名單…">${esc(x.note||'')}</textarea></label><div class="two">${id?`<button class="btn" data-act="delMatch" data-v="${esc(id)}">刪除</button>`:'<button class="btn" data-act="closeSheet">取消</button>'}<button class="btn pri" data-act="saveMatch" data-v="${esc(id||'')}">儲存</button></div>`)}
@@ -593,6 +594,7 @@ const ACT={
  roleKey(v){roleKeySheet(v)},
  async pushOn(v,b){if(!OS){toast('通知功能還在準備中，請稍等幾秒再試');return}b.disabled=true;try{await OS.Notifications.requestPermission();if(OS.Notifications.permission){if(!OS.User.PushSubscription.optedIn)await OS.User.PushSubscription.optIn();await OS.login(S.me);toast('已開啟提醒通知')}else toast('沒有允許通知')}catch(e){toast('開啟失敗：'+errMsg(e))}render()},
  async pushOff(v,b){if(!OS)return;b.disabled=true;try{await OS.User.PushSubscription.optOut();toast('已關閉提醒通知')}catch(e){toast('關閉失敗')}render()},
+ pushRetry(){location.reload()},
  pushLater(){LS.set('tt_pushlater',today());render()},
  async testPush(v,b){b.disabled=true;try{toast(await api('testPush',S.key||'',S.me))}catch(e){toast('失敗：'+errMsg(e))}b.disabled=false},
  async remindNow(v,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='確定現在傳？';b.classList.add('acc');return}b.disabled=true;try{toast(await api('remindNow',S.key||''));await load()}catch(e){toast('失敗：'+errMsg(e));b.disabled=false}},
@@ -602,7 +604,7 @@ const ACT={
  editPost(v){postSheet(v)},
  pinToggle(v,b){b.classList.toggle('on');b.setAttribute('aria-checked',b.classList.contains('on'))},
  async savePost(v,b){const title=$('#p-t').value.trim();if(!title){toast('請填寫公告標題');return}b.disabled=true;
-  if(await call('savePost',[S.key||'',S.me,{id:v||'',title,body:$('#p-b').value.trim(),pin:$('#p-pin').classList.contains('on')}],v?'公告已更新':'公告已發布'))closeSheet();else b.disabled=false},
+  if(await call('savePost',[S.key||'',S.me,{id:v||'',title,body:$('#p-b').value.trim(),pin:$('#p-pin').classList.contains('on'),notify:$('#p-ntf').classList.contains('on')}],v?'公告已更新':'公告已發布'))closeSheet();else b.disabled=false},
  async delPost(v,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='確定刪除？';b.classList.add('acc');return}b.disabled=true;if(await call('deletePost',[S.key||'',v],'已刪除公告'))closeSheet();else b.disabled=false},
  async saveRoleKey(v,b){const val=$('#rk-in').value.trim();if(val.length<4){toast('密碼至少要 4 個字');return}b.disabled=true;if(v==='all'){const old=S.key;S.key=val;if(await call('setRoleKey',[old||'',v,val],'密碼已更新')){LS.set('tt_key',val);closeSheet()}else{S.key=old;b.disabled=false}}else if(await call('setRoleKey',[S.key||'',v,val],'密碼已更新'))closeSheet();else b.disabled=false},
  copyIn(){const st=dayStatus(S.day);copy(`${md(S.day)}（${wdc(S.day)}）練習 會出席 ${st.in.length} 人：${st.in.map(([m,a])=>m.name+(a.late?'（晚到'+(a.reason?'・'+a.reason:'')+'）':'')).join('、')}`)},
@@ -649,6 +651,9 @@ document.addEventListener('keydown',e=>{
  if(!me()&&!S.pick&&sheet.classList.contains('hide')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(/^[0-9a-zA-Z]$/.test(e.key))ACT.key(e.key.toUpperCase());else if(e.key==='Backspace')ACT.key('b')}
 });
 
+const route=()=>{if(location.hash==='#board'){S.tab='board';S.seg='post';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}render(true)}};
+addEventListener('hashchange',route);
+route();
 render();
 load();
 setInterval(()=>{if(!document.hidden&&!busy&&sheet.classList.contains('hide')&&!S.editMenu)load()},30000);
